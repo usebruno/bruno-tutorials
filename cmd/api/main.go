@@ -56,12 +56,7 @@ func main() {
 	r.Delete("/dogs/{id}", dogsHandler.DeleteDog)
 
 	// Attendance
-	r.Post("/dogs/{id}/checkin", attendanceHandler.CheckIn)
-	r.Post("/stays/{stayId}/checkout", attendanceHandler.CheckOut)
-	r.Post("/dogs/{id}/checkout", attendanceHandler.CheckOutByDog)
-	r.Get("/dogs/{id}/stays", attendanceHandler.ListDogStays)
-	r.Get("/stays/current", attendanceHandler.ListCurrentStays)
-	r.Get("/ws/attendance", attendanceHub.HandleWebSocket)
+	r.Mount("/", attendanceHandler.Routes())
 
 	// Social
 	r.Post("/dogs/{id}/friends/{friendId}", socialHandler.AddFriend)
