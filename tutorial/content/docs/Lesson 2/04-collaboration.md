@@ -1,7 +1,7 @@
 ---
-title: Storing Config and Collaborating with Git
+title: Collaboration & Git
 type: docs
-weight: 6
+weight: 4
 ---
 
 # Collaboration with Git

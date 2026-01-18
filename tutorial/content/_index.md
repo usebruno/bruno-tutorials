@@ -24,14 +24,14 @@ This tutorial is divided into progressive lessons designed to take you from a be
 - Making your first GET request.
 - Organizing with Collections.
 
-### Lesson 2: Advanced Requests & Auth
+### [Lesson 2: Advanced Requests & Auth](docs/lesson-2)
 - Handling POST, PUT, DELETE requests.
 - Working with Request Bodies (JSON, XML, Form Data).
 - Setting up Authentication (Bearer, Basic, OAuth 2.0).
 - Using Environments for local, staging, and prod.
 - String Config and Collaborating with Git.
 
-### Lesson 3: Scripting & Automation
+### [Lesson 3: Scripting & Automation](docs/lesson-3)
 - Introduction to Bruno YAML.
 - Pre-request and Post-response scripts.
 - Chaining requests using variables.
@@ -48,12 +48,12 @@ This tutorial is divided into progressive lessons designed to take you from a be
 - Integrating with GitHub Actions.
 - Generating test reports.
 
-### Lesson 6: Secret Managment
+### Lesson 6: Secret Managment (Coming Soon)
 - DotEnv files.
 - Secret variables including masking.
 - Integrating with a Secret Manager.
 
-### Lesson 7: Migrating from Postman
+### Lesson 7: Migrating from Postman (Coming Soon)
 - Importing existing Postman collections.
 - Translating Postman scripts to Bruno.
 - Key differences and "gotchas".

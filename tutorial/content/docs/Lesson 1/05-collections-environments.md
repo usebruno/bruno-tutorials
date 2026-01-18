@@ -52,10 +52,17 @@ Now, let's update our request to use this variable.
 
 It should work exactly as before!
 
-## Managing Secrets
+## Simulating Production
 
-If you have an API Key, you should mark it as **Secret** in the environment config.
-- **Secrets** are NOT saved to the collection file by default.
-- They are stored in your local user preferences, ensuring you don't accidentally leak production keys to Git.
+Imagine we deployed our service to the cloud.
 
-TODO: Provide more info on how it is stored
+1.  Create another environment named `Production`.
+2.  Add the same variable `baseUrl`, but set the value to `https://api.doggy-daycare.com` (this is a hypothetical URL).
+3.  Now, simply switching the dropdown from **Local** to **Production** updates ALL your requests instantly!
+
+## Secret Variables
+
+If our API required an API Key, we wouldn't want to commit it to Git.
+
+1.  In the Environment configuration, checking **Secret** for a variable stores it in a separate local file (`.env` equivalent) instead of the main environment file.
+2.  This ensures you can share your collection without leaking your personal credentials.

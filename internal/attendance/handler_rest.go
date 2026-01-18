@@ -19,14 +19,29 @@ func NewHandler(repo Repository, hub *Hub) *Handler {
 
 func (h *Handler) Routes() chi.Router {
 	r := chi.NewRouter()
-	r.Post("/dogs/{id}/checkin", h.CheckIn)
-	r.Post("/stays/{stayId}/checkout", h.CheckOut)
-	// Additional helpers for tutorial ease
-	r.Post("/dogs/{id}/checkout", h.CheckOutByDog)
 
+	// Public routes
 	r.Get("/dogs/{id}/stays", h.ListDogStays)
 	r.Get("/stays/current", h.ListCurrentStays)
 	r.Get("/ws/attendance", h.hub.HandleWebSocket)
+
+	// Protected routes
+	r.Group(func(r chi.Router) {
+		r.Use(func(next http.Handler) http.Handler {
+			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				token := r.Header.Get("Authorization")
+				if token != "Bearer my-secret-token" {
+					http.Error(w, "Unauthorized", http.StatusUnauthorized)
+					return
+				}
+				next.ServeHTTP(w, r)
+			})
+		})
+		r.Post("/dogs/{id}/checkin", h.CheckIn)
+		r.Post("/stays/{stayId}/checkout", h.CheckOut)
+		r.Post("/dogs/{id}/checkout", h.CheckOutByDog)
+	})
+
 	return r
 }
 
