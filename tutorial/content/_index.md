@@ -37,7 +37,7 @@ This tutorial is divided into progressive lessons designed to take you from a be
 - Chaining requests using variables.
 - Writing assertions and tests.
 
-### Lesson 4: Protocol Deep Dives
+### [Lesson 4: Protocol Deep Dives](docs/lesson-4)
 - WebSocket connections.
 - gRPC requests and responses (Unary/Streaming).
 - GraphQL queries and mutations.

@@ -209,3 +209,80 @@ Receive real-time feed posts.
 
 - **URL**: `ws://localhost:8080/ws/feed`
 - **Payload**: JSON object representing the new `Post`.
+
+---
+
+## gRPC Services
+
+High-performance RPC services. Listening on port `50051`.
+
+### Feed Service
+**Service**: `feed.FeedService`
+
+#### CreatePost
+Create a new post.
+- **RPC**: `CreatePost`
+- **Request**:
+  ```json
+  {
+    "dog_id": "string",
+    "content": "string",
+    "type": "string",
+    "media_url": "string"
+  }
+  ```
+- **Response**: `Post` object.
+
+#### GetFeed
+Stream posts for a dog.
+- **RPC**: `GetFeed` (Server Streaming)
+- **Request**:
+  ```json
+  {
+    "dog_id": "string",
+    "limit": 10,
+    "offset": 0
+  }
+  ```
+- **Response Stream**: Series of `Post` objects.
+
+---
+
+## GraphQL API
+
+Flexible data querying for the Social Service.
+- **Endpoint**: `http://localhost:8080/graphql`
+- **Playground**: `http://localhost:8080/playground`
+
+### Queries
+
+#### friends
+List friends of a dog.
+```graphql
+query {
+  friends(dogID: "string")
+}
+```
+
+### Mutations
+
+#### addFriend
+Add a new friendship.
+```graphql
+mutation {
+  addFriend(dogID: "string", friendID: "string") {
+    dog_id_1
+    dog_id_2
+    created_at
+  }
+}
+```
+
+#### removeFriend
+Remove a friendship.
+```graphql
+mutation {
+  removeFriend(dogID: "string", friendID: "string")
+}
+```
+
