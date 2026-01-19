@@ -1,0 +1,14 @@
+type Friendship {
+  dog_id_1: String!
+  dog_id_2: String!
+  created_at: String!
+}
+
+type Query {
+  friends(dogID: String!): [String!]!
+}
+
+type Mutation {
+  addFriend(dogID: String!, friendID: String!): Friendship!
+  removeFriend(dogID: String!, friendID: String!): Boolean!
+}

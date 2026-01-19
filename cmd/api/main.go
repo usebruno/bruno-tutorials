@@ -2,15 +2,22 @@ package main
 
 import (
 	"log"
+	"net"
 	"net/http"
 	"os"
 
+	"github.com/99designs/gqlgen/graphql/handler"
+	"github.com/99designs/gqlgen/graphql/playground"
 	"github.com/usebruno/bruno-doggy-daycare/internal/attendance"
 	"github.com/usebruno/bruno-doggy-daycare/internal/dogs"
 	"github.com/usebruno/bruno-doggy-daycare/internal/feed"
+	pb "github.com/usebruno/bruno-doggy-daycare/internal/feed/proto"
 	"github.com/usebruno/bruno-doggy-daycare/internal/platform/db"
 	"github.com/usebruno/bruno-doggy-daycare/internal/platform/server"
 	"github.com/usebruno/bruno-doggy-daycare/internal/social"
+	"github.com/usebruno/bruno-doggy-daycare/internal/social/graph"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 func main() {
@@ -44,6 +51,7 @@ func main() {
 	attendanceHandler := attendance.NewHandler(attendanceRepo, attendanceHub)
 	socialHandler := social.NewHandler(socialRepo)
 	feedHandler := feed.NewHandler(feedRepo, feedHub)
+	feedGRPC := feed.NewGRPCServer(feedRepo)
 
 	// 5. Setup Router
 	r := server.NewRouter()
@@ -61,12 +69,33 @@ func main() {
 	// Social
 	r.Post("/dogs/{id}/friends/{friendId}", socialHandler.AddFriend)
 	r.Delete("/dogs/{id}/friends/{friendId}", socialHandler.RemoveFriend)
+	r.Delete("/dogs/{id}/friends/{friendId}", socialHandler.RemoveFriend)
 	r.Get("/dogs/{id}/friends", socialHandler.ListFriends)
+
+	// GraphQL
+	srv := handler.NewDefaultServer(graph.NewExecutableSchema(graph.Config{Resolvers: &graph.Resolver{Repo: socialRepo}}))
+	r.Handle("/graphql", srv)
+	r.Handle("/playground", playground.Handler("GraphQL playground", "/graphql"))
 
 	// Feed
 	r.Post("/dogs/{id}/posts", feedHandler.CreatePost)
 	r.Get("/dogs/{id}/feed", feedHandler.GetFeed)
 	r.Get("/ws/feed", feedHub.HandleWebSocket)
+
+	// 6. Start gRPC Server
+	go func() {
+		lis, err := net.Listen("tcp", ":50051")
+		if err != nil {
+			log.Fatalf("failed to listen: %v", err)
+		}
+		s := grpc.NewServer()
+		pb.RegisterFeedServiceServer(s, feedGRPC)
+		reflection.Register(s)
+		log.Printf("Starting gRPC server on :50051")
+		if err := s.Serve(lis); err != nil {
+			log.Fatalf("failed to serve: %v", err)
+		}
+	}()
 
 	port := os.Getenv("PORT")
 	if port == "" {
