@@ -16,12 +16,16 @@ GraphQL allows clients to request exactly the data they need. Our **Social Servi
 ## Configuring the Endpoint
 
 1. **URL**: `http://localhost:8080/graphql`
-   - *Note: This is an HTTP endpoint, but Bruno treats it specifically for GraphQL capabilities.*
+2. **Method**: Select `POST` from the method dropdown.
+   - *Note: While GraphQL can work over GET, POST is the standard for most operations to support large queries.*
 
 ## Schema Fetching
 
 1. Bruno can introspect the schema.
-2. Click the **Schema** tab or the "Refresh Schema" button/icon if available.
+2. Click the **Schema** tab and select Load from Introspection.
+
+_Note: You can also load from file.
+
 3. Once loaded, you can see Docs on the right side.
 
 ## Running a Mutation (Add Friend)
