@@ -24,20 +24,20 @@ Before we start using Bruno, we need an API to test against. We will be using th
 
 2.  **Explore the Project Structure**:
     The project contains several components:
-    - `cmd/api`: The entry point for the REST API and WebSockets.
-    - `cmd/grpc`: The entry point for the gRPC server.
+    - `main.go`: The entry point for the REST API and WebSockets.
+
     - TODO: Add more components as needed.
 
 ## Starting the Services
 
-We need to start two separate processes: one for the REST/WebSocket API and one for the gRPC service.
+We need to start the backend server.
 
-### 1. Start the REST API
+### Start the Server
 
 Open a terminal and run:
 
 ```bash
-go run cmd/api/main.go
+go run main.go
 ```
 
 You should see output similar to:
@@ -45,18 +45,7 @@ You should see output similar to:
 Starting REST API server on :8080...
 ```
 
-### 2. Start the gRPC Server
 
-Open a **new** terminal window/tab and run:
-
-```bash
-go run cmd/grpc/main.go
-```
-
-You should see output similar to:
-```text
-Starting gRPC server on :50051...
-```
 
 ## Verify the Setup
 

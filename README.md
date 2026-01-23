@@ -19,7 +19,7 @@ This application simulates a doggy daycare backend with features for:
 ### Start REST API + WebSockets
 
 ```bash
-go run cmd/api/main.go
+go run main.go
 # Server starts on :8080 (default)
 ```
 
