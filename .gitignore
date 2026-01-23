@@ -34,5 +34,6 @@ api_server
 # Database
 doggy_daycare.db
 
-# Tutorial Render
-bruno-tutorial/public
+# Hugo Render
+tutorial/.hugo_build.lock
+tutorial/public
