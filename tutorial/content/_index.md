@@ -42,7 +42,7 @@ This tutorial is divided into progressive lessons designed to take you from a be
 - gRPC requests and responses (Unary/Streaming).
 - GraphQL queries and mutations.
 
-### Lesson 5: CI/CD Integration
+### [Lesson 5: CI/CD Integration](docs/lesson-5)
 - Installing the Bruno CLI.
 - Running collections in the terminal.
 - Integrating with GitHub Actions.
