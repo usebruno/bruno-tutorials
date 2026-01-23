@@ -1,10 +1,8 @@
 ---
-title: Introduction to Bruno
+title: 1. Introduction to Bruno
 type: docs
 weight: 1
 ---
-
-# Introduction to Bruno
 
 ## What is Bruno?
 

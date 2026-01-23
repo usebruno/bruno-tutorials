@@ -1,10 +1,8 @@
 ---
-title: "Running Collections"
+title: "2.Running Collections"
 weight: 2
 description: "How to run Bruno collections from the command line."
 ---
-
-# Running Collections via CLI
 
 Once the CLI is installed, you can run your collections directly from the terminal. This is done using the `bru run` command.
 

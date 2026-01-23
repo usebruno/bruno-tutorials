@@ -3,8 +3,6 @@ title: "1. WebSockets"
 weight: 1
 ---
 
-# WebSocket Connections
-
 WebSockets allow for full-duplex communication channels over a single TCP connection. In our Doggy Daycare app, we use WebSockets to stream attendance events (Check-In/Check-Out).
 
 ## Creating a WebSocket Request

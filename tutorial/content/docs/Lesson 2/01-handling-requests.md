@@ -1,10 +1,8 @@
 ---
-title: Handling POST, PUT, DELETE
+title: 1. Handling Requests
 type: docs
 weight: 1
 ---
-
-# Handling POST, PATCH, DELETE Requests
 
 In the previous lesson, we learned how to make `GET` requests to retrieve data. Now, we'll learn how to modify data using `POST`, `PATCH`, and `DELETE` requests using our local **Doggy Daycare** API.
 

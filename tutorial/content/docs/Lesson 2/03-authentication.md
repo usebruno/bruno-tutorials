@@ -1,10 +1,8 @@
 ---
-title: Setting up Authentication
+title: 3. Setting up Authentication
 type: docs
 weight: 3
 ---
-
-# Setting up Authentication
 
 Most public APIs require authentication to prevent unauthorized access.
 

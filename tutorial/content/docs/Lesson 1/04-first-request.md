@@ -1,10 +1,8 @@
 ---
-title: First REST Request
+title: 4. First REST Request
 type: docs
 weight: 4
 ---
-
-# Your First REST Request
 
 Now that we have Bruno installed and our backend running, let's make our first request.
 

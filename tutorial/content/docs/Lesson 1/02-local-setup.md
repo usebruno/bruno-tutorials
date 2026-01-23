@@ -1,10 +1,8 @@
 ---
-title: Local Microservices Setup
+title: 2. Local Microservices Setup
 type: docs
 weight: 2
 ---
-
-# Local Microservices Setup
 
 Before we start using Bruno, we need an API to test against. We will be using the **Doggy Daycare** microservice, which is designed specifically for this tutorial.
 

@@ -1,10 +1,8 @@
 ---
-title: Installing and Configuring Bruno
+title: 3. Installing and Configuring Bruno
 type: docs
 weight: 3
 ---
-
-# Installing and Configuring Bruno
 
 ## Installation
 

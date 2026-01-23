@@ -1,10 +1,8 @@
 ---
-title: Assertions & Tests
+title: 4. Assertions & Tests
 type: docs
 weight: 4
 ---
-
-# Writing Assertions and Tests
 
 Sending requests is only half the battle. To ensure your API is working correctly, you need to verify the responses. Bruno provides a simple yet powerful testing interface.
 

@@ -1,10 +1,8 @@
 ---
-title: Introduction to Bruno YAML
+title: 1. Introduction to Bruno YAML
 type: docs
 weight: 1
 ---
-
-# Introduction to Bruno YAML
 
 Unlike other API clients that store collections in massive, unreadable JSON files, Bruno stores every request as a separate file on your filesystem. 
 

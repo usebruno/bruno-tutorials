@@ -1,10 +1,8 @@
 ---
-title: Collections and Environments
+title: 5. Collections and Environments
 type: docs
 weight: 5
 ---
-
-# Collections and Environments
 
 As your API grows, hardcoding URLs like `http://localhost:8080` becomes unmanageable. Bruno solves this with **Environments**. The bruno collection hierarchy works as follows:
 

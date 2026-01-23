@@ -1,10 +1,8 @@
 ---
-title: Working with Request Bodies
+title: 2. Working with Request Bodies
 type: docs
 weight: 2
 ---
-
-# Working with Request Bodies
 
 APIs accept data in various formats. The **Doggy Daycare** API primarily uses **JSON**, which is the industry standard for REST APIs, but Bruno supports others too.
 

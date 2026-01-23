@@ -1,10 +1,8 @@
 ---
-title: Chaining Requests
+title: 3. Chaining Requests
 type: docs
 weight: 3
 ---
-
-# Chaining Requests using Variables
 
 A common workflow in API testing is to create a resource and then immediately use its ID in a subsequent request (e.g., specific GET, UPDATE, or DELETE). This is called **request chaining**.
 

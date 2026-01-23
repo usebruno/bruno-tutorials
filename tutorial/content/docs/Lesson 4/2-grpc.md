@@ -3,8 +3,6 @@ title: "2. gRPC Requests"
 weight: 2
 ---
 
-# gRPC Requests
-
 gRPC is a high-performance framework that uses Protocol Buffers (protobuf) for service definition. Our Doggy Daycare app uses gRPC for the **Feed Service**.
 
 ## Creating a gRPC Request

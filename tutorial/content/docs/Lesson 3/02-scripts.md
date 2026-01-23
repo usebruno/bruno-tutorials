@@ -1,10 +1,8 @@
 ---
-title: Pre & Post Scripts
+title: 2. Pre & Post Scripts
 type: docs
 weight: 2
 ---
-
-# Pre-request and Post-response Scripts
 
 Scripts allow you to run JavaScript code at key points in the request lifecycle. This enables powerful workflows like generating random data or logging responses.
 

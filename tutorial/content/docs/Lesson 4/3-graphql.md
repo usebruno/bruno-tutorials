@@ -3,8 +3,6 @@ title: "3. GraphQL Queries"
 weight: 3
 ---
 
-# GraphQL Queries
-
 GraphQL allows clients to request exactly the data they need. Our **Social Service** uses GraphQL to manage friendships.
 
 ## Creating a GraphQL Request

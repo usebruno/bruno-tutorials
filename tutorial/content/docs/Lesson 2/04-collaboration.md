@@ -1,10 +1,8 @@
 ---
-title: Collaboration & Git
+title: 4. Collaboration & Git
 type: docs
 weight: 4
 ---
-
-# Collaboration with Git
 
 One of Bruno's strongest features is that it saves collections as files directly on your filesystem. This means we can use Git related workflows without any proprietary sync mechanisms.
 

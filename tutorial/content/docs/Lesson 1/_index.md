@@ -1,11 +1,10 @@
 ---
-title: Lesson 1
+title: "Lesson 1: Getting Started"
 type: docs
+weight: 1
 sidebar:
   open: true
 ---
-
-# Lesson 1: Getting Started
 
 Welcome to the first lesson of the Bruno tutorial! In this lesson, we will cover the basics of API testing with Bruno, including:
 

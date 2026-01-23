@@ -1,10 +1,8 @@
 ---
-title: "Generating Test Reports"
+title: "5.Generating Test Reports"
 weight: 5
 description: "How to generate JUnit/HTML test reports with Bruno CLI."
 ---
-
-# Generating Test Reports
 
 When running tests in CI/CD, it's crucial to have readable reports. The Bruno CLI can export results in various formats.
 
