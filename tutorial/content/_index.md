@@ -1,9 +1,7 @@
 ---
-title: Mastering Bruno
+title: Mastering Bruno: The Git-Friendly API Client
 toc: false
 ---
-
-# Mastering Bruno: The Git-Friendly API Client
 
 Welcome to the ultimate guide for **Bruno**, the open-source API client that revolutionizes how you test and document APIs. Unlike other tools, Bruno stores your collections directly in your filesystem, making version control seamless.
 
