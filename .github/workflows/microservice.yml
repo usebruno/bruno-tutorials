@@ -96,7 +96,7 @@ jobs:
 
       - name: Run Bruno Tests
         run: |
-          bru run tests/collection --env CI --format junit --output bruno-report.xml
+          bru run tests/collection --env CI --output bruno-report.json
 
       - name: Stop Container
         if: always()

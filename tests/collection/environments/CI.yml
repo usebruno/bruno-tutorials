@@ -1,5 +1,4 @@
 name: CI
-type: environment
-seq: 1
 variables:
-  baseUrl: http://localhost:8080
+  - name: baseUrl
+    value: http://localhost:8080

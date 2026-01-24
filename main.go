@@ -22,7 +22,7 @@ import (
 
 func main() {
 	// 1. Setup DB
-	dsn := os.Getenv("DB_DSN")
+	dsn := os.Getenv("DB_PATH")
 	database, err := db.New(dsn)
 	if err != nil {
 		log.Fatalf("failed to connect to db: %v", err)
@@ -84,14 +84,19 @@ func main() {
 
 	// 6. Start gRPC Server
 	go func() {
-		lis, err := net.Listen("tcp", ":50051")
+		grpcPort := os.Getenv("GRPC_PORT")
+		if grpcPort == "" {
+			grpcPort = "50051"
+		}
+		lis, err := net.Listen("tcp", ":"+grpcPort)
 		if err != nil {
 			log.Fatalf("failed to listen: %v", err)
 		}
+
 		s := grpc.NewServer()
 		pb.RegisterFeedServiceServer(s, feedGRPC)
 		reflection.Register(s)
-		log.Printf("Starting gRPC server on :50051")
+		log.Printf("Starting gRPC server on :%s", grpcPort)
 		if err := s.Serve(lis); err != nil {
 			log.Fatalf("failed to serve: %v", err)
 		}

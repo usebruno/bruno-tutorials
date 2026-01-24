@@ -1,12 +1,14 @@
-type: http
-name: Create Dog
-seq: 1
-request:
+info:
+  type: http
+  name: Create Dog
+  seq: 1
+
+http:
   method: POST
   url: "{{baseUrl}}/dogs"
   body:
-    mode: json
-    json: |
+    type: json
+    data: |
       {
         "name": "CI Dog",
         "breed": "Robot",
@@ -14,9 +16,11 @@ request:
         "birthdate": "2024-01-01",
         "notes": "Created by GitHub Actions"
       }
-  auth:
-    mode: none
 
-assert:
-  - res.status: eq 201
-  - res.body.name: eq CI Dog
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "201"
+  - expression: res.body.name
+    operator: eq
+    value: "CI Dog"
