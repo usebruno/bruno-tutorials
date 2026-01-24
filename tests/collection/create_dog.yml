@@ -1,0 +1,22 @@
+type: http
+name: Create Dog
+seq: 1
+request:
+  method: POST
+  url: "{{baseUrl}}/dogs"
+  body:
+    mode: json
+    json: |
+      {
+        "name": "CI Dog",
+        "breed": "Robot",
+        "owner_id": "ci-bot",
+        "birthdate": "2024-01-01",
+        "notes": "Created by GitHub Actions"
+      }
+  auth:
+    mode: none
+
+assert:
+  - res.status: eq 201
+  - res.body.name: eq CI Dog

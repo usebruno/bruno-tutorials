@@ -1,0 +1,14 @@
+type: http
+name: Get All Dogs
+seq: 2
+request:
+  method: GET
+  url: "{{baseUrl}}/dogs"
+  body:
+    mode: none
+  auth:
+    mode: none
+
+assert:
+  - res.status: eq 200
+  - res.body: isArray
