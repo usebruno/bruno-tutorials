@@ -1,4 +1,4 @@
 name: CI
 variables:
   - name: baseUrl
-    value: http://localhost:8080
+    value: http://127.0.0.1:8080
