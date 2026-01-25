@@ -30,6 +30,8 @@ func (h *Handler) Routes() chi.Router {
 		r.Use(func(next http.Handler) http.Handler {
 			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				token := r.Header.Get("Authorization")
+				// Hard-coded token for tutorial purposes
+				// never do this in production
 				if token != "Bearer my-secret-token" {
 					http.Error(w, "Unauthorized", http.StatusUnauthorized)
 					return

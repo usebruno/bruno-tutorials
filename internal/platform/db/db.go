@@ -9,14 +9,14 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-func New(dsn string) (*sql.DB, error) {
-	if dsn == "" {
+func New(dbPath string) (*sql.DB, error) {
+	if dbPath == "" {
 		// Default to a local file
 		wd, _ := os.Getwd()
-		dsn = filepath.Join(wd, "doggy_daycare.db")
+		dbPath = filepath.Join(wd, "doggy_daycare.db")
 	}
 
-	db, err := sql.Open("sqlite3", dsn)
+	db, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}

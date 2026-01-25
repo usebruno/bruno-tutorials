@@ -99,6 +99,12 @@ jobs:
           cd tests/collection
           bru run --env CI --output bruno-report.json
 
+      - name: Upload Bruno Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bruno-report
+          path: tests/collection/bruno-report.json
+
       - name: Stop Container
         if: always()
         run: docker stop microservice

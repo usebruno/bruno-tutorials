@@ -16,13 +16,35 @@ This application simulates a doggy daycare backend with features for:
 ### Requirements
 - Go 1.25+
 
-### Start REST API + WebSockets
+### Building and Verifying
 
 ```bash
-go run main.go
+./scripts/build.sh
+Building api_server...
+Built api_server
+Build complete!
+# Creates the api_server binary
+
+./scripts/verify.sh
+# Verifys that the microservice is running correctly
+# by sending requests to verify several routes
+```
+
+### Running the server
+
+```bash
+./api_server
 
 Starting server on :8080
 Starting gRPC server on :50051
+```
+
+To verify that it's running, open a separate terminal and run:
+
+```bash
+curl http://localhost:8080/health
+
+OK
 ```
 
 ## Configuration

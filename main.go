@@ -22,8 +22,8 @@ import (
 
 func main() {
 	// 1. Setup DB
-	dsn := os.Getenv("DB_PATH")
-	database, err := db.New(dsn)
+	dbPath := os.Getenv("DB_PATH")
+	database, err := db.New(dbPath)
 	if err != nil {
 		log.Fatalf("failed to connect to db: %v", err)
 	}
@@ -33,20 +33,19 @@ func main() {
 		log.Fatalf("failed to run migrations: %v", err)
 	}
 
-	// 2. Setup Repositories
+	// 2. Setup Repositories(Abstractions)
 	dogsRepo := dogs.NewRepository(database)
 	attendanceRepo := attendance.NewRepository(database)
 	socialRepo := social.NewRepository(database)
 	feedRepo := feed.NewRepository(database)
 
-	// 3. Setup Hubs
+	// 3. Setup Hubs(Middlewares)
 	attendanceHub := attendance.NewHub()
 	go attendanceHub.Run()
-
 	feedHub := feed.NewHub()
 	go feedHub.Run()
 
-	// 4. Setup Handlers
+	// 4. Setup Handlers(Controllers)
 	dogsHandler := dogs.NewHandler(dogsRepo)
 	attendanceHandler := attendance.NewHandler(attendanceRepo, attendanceHub)
 	socialHandler := social.NewHandler(socialRepo)
@@ -107,5 +106,8 @@ func main() {
 		port = "8080"
 	}
 	log.Printf("Starting server on :%s", port)
-	http.ListenAndServe(":"+port, r)
+
+	if err := http.ListenAndServe(":"+port, r); err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
 }
