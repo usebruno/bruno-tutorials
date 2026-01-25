@@ -99,6 +99,10 @@ jobs:
           cd tests/collection
           bru run --env CI --output bruno-report.json
 
+      - name: Microservice Logs
+        if: failure()
+        run: docker logs microservice
+
       - name: Upload Bruno Report
         uses: actions/upload-artifact@v4
         with:
