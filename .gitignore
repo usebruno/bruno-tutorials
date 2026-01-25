@@ -39,4 +39,4 @@ tutorial/.hugo_build.lock
 tutorial/public
 
 # Bruno Test Reports
-tutorial/tests/collection/bruno-report.json
+tests/collection/bruno-report.json
