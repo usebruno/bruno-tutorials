@@ -15,22 +15,18 @@ This application simulates a doggy daycare backend with features for:
 
 ### Requirements
 - Go 1.25+
+- [grpcurl](https://github.com/fullstorydev/grpcurl) (for gRPC verification)
 
-### Building and Verifying
+### Building and Running the server
+
+To build the server:
 
 ```bash
 ./scripts/build.sh
-Building api_server...
-Built api_server
-Build complete!
-# Creates the api_server binary
-
-./scripts/verify.sh
-# Verifys that the microservice is running correctly
-# by sending requests to verify several routes
+# This will create the api_server binary
 ```
 
-### Running the server
+Then run the server:
 
 ```bash
 ./api_server
@@ -46,6 +42,16 @@ curl http://localhost:8080/health
 
 OK
 ```
+
+### Verifying server functionality
+
+To verify that the server is running correctly, run:
+
+```bash
+./scripts/verify.sh
+```
+
+_Note: The script launches the server in the background. Make sure that nothing is listening on ports `8080` and `50051` before running the script._
 
 ## Configuration
 

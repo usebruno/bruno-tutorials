@@ -42,14 +42,10 @@ func main() {
 	// 3. Setup Hubs(Middlewares)
 	attendanceHub := attendance.NewHub()
 	go attendanceHub.Run()
-	feedHub := feed.NewHub()
-	go feedHub.Run()
 
 	// 4. Setup Handlers(Controllers)
 	dogsHandler := dogs.NewHandler(dogsRepo)
 	attendanceHandler := attendance.NewHandler(attendanceRepo, attendanceHub)
-	socialHandler := social.NewHandler(socialRepo)
-	feedHandler := feed.NewHandler(feedRepo, feedHub)
 	feedGRPC := feed.NewGRPCServer(feedRepo)
 
 	// 5. Setup Router
@@ -66,10 +62,7 @@ func main() {
 	r.Mount("/", attendanceHandler.Routes())
 
 	// Social
-	r.Post("/dogs/{id}/friends/{friendId}", socialHandler.AddFriend)
-	r.Delete("/dogs/{id}/friends/{friendId}", socialHandler.RemoveFriend)
-	r.Delete("/dogs/{id}/friends/{friendId}", socialHandler.RemoveFriend)
-	r.Get("/dogs/{id}/friends", socialHandler.ListFriends)
+	// REST endpoints removed in favor of GraphQL
 
 	// GraphQL
 	srv := handler.NewDefaultServer(graph.NewExecutableSchema(graph.Config{Resolvers: &graph.Resolver{Repo: socialRepo}}))
@@ -77,9 +70,7 @@ func main() {
 	r.Handle("/playground", playground.Handler("GraphQL playground", "/graphql"))
 
 	// Feed
-	r.Post("/dogs/{id}/posts", feedHandler.CreatePost)
-	r.Get("/dogs/{id}/feed", feedHandler.GetFeed)
-	r.Get("/ws/feed", feedHub.HandleWebSocket)
+	// REST and WebSocket endpoints removed in favor of gRPC
 
 	// 6. Start gRPC Server
 	go func() {

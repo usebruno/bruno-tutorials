@@ -126,58 +126,9 @@ Get a list of all dogs currently checking in.
 
 ---
 
-## Social API
 
-Manage friendships between dogs.
 
-### List Friends
-Get a dog's friends.
 
-- **Method**: `GET`
-- **Path**: `/dogs/{id}/friends`
-
-### Add Friend
-Create a friendship.
-
-- **Method**: `POST`
-- **Path**: `/dogs/{id}/friends/{friendId}`
-
-### Remove Friend
-Remove a friendship.
-
-- **Method**: `DELETE`
-- **Path**: `/dogs/{id}/friends/{friendId}`
-
----
-
-## Feed API
-
-Post updates and view the activity feed.
-
-### Get Feed
-Retrieve posts for a dog (including friends' posts).
-
-- **Method**: `GET`
-- **Path**: `/dogs/{id}/feed`
-- **Query Parameters**:
-  - `limit` (default: 10)
-  - `offset` (default: 0)
-
-### Create Post
-Create a new post for a dog.
-
-- **Method**: `POST`
-- **Path**: `/dogs/{id}/posts`
-- **Body**:
-```json
-{
-  "content": "Having a great time!",
-  "media_url": "http://example.com/photo.jpg",
-  "type": "image"
-}
-```
-
----
 
 ## WebSockets
 
@@ -203,12 +154,6 @@ Receive real-time check-in/check-out events.
   }
 }
 ```
-
-### Feed Stream
-Receive real-time feed posts.
-
-- **URL**: `ws://localhost:8080/ws/feed`
-- **Payload**: JSON object representing the new `Post`.
 
 ---
 
