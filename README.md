@@ -49,6 +49,8 @@ To verify that the server is running correctly, run:
 
 ```bash
 ./scripts/verify.sh
+
+# Runs the server in the background and performs several requests to verify that it is running correctly.
 ```
 
 _Note: The script launches the server in the background. Make sure that nothing is listening on ports `8080` and `50051` before running the script._

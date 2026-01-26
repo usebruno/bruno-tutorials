@@ -10,6 +10,8 @@ weight: 1
 
 Unlike other API clients that store your collections in a cloud database or a monolithic local database, Bruno stores your collections directly on your filesystem as yaml.
 
+TODO: Add screenshots of the UI.
+
 ## Key Features
 
 - **Offline-First:** No cloud sync by default. You own your data.

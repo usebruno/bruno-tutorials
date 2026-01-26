@@ -126,10 +126,6 @@ Get a list of all dogs currently checking in.
 
 ---
 
-
-
-
-
 ## WebSockets
 
 Real-time updates.

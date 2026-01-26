@@ -85,7 +85,9 @@ System preferences are available in the bottom left of the interface.
 - **Notifications**: See notifications.
 - **GitHub Repository**: Loads Bruno's GitHub repository.
 
-### 3. CLI Installation (Optional)
+TODO: Include a screenshot of the UI with outlines of each component.
+
+### 3. CLI Installation (Optional for now)
 Bruno also has a CLI runner called `bru`.
 
 **Using NPM:**
@@ -98,4 +100,4 @@ Verify the installation:
 bru --version
 ```
 
-We will use the CLI in later lessons for automated testing.
+We will use the CLI in later lessons to showcase how Bruno can be used for automated testing.
