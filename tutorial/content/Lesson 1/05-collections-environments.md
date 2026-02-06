@@ -4,18 +4,42 @@ type: docs
 weight: 5
 ---
 
-As your API grows, hardcoding URLs like `http://localhost:8080` becomes unmanageable. Bruno solves this with **Environments**. The bruno collection hierarchy works as follows:
+As your API grows, hardcoding URLs like `http://localhost:8080` becomes unmanageable. Bruno solves this with **Environments**. Before diving into environments, let's look at the bruno collection hierarchy works as follows:
 
-TODO: Add Mermaid Chart with sample hierarchy
+```mermaid
+graph TD
+    subgraph "Doggy Daycare Collection"
+    C[Collection Root] --> J[bruno.json]
+    C --> E[environments/]
+    E --> E1[Local.yml]
+    E --> E2[Production.yml]
+    C --> F[Dogs/]
+    F --> R1[Get all Dogs.yml]
+    F --> R2[Create Dog.yml]
+    C --> R3[Health Check.yml]
+    end
+```
+
+*   **Collection Root**: The top-level folder representing your API collection.
+*   **bruno.json**: The configuration file containing collection settings.
+*   **environments/**: Directory storing environment-specific variables (e.g. `Local.yml`).
+*   **Folders** (e.g., `Dogs/`): Directories for organizing related requests.
+*   **.yml files**: Your actual requests and environments, stored in the OpenCollection YAML format.
 
 ## Organizing Requests
 
 You can create folders inside your collection to group related requests.
 
-1.  Click the `...` on the `Doggy Daycare` collection.
-2.  Select **New Folder**.
-3.  Name it `Dogs`.
-4.  Drag your `Get All Dogs` request into the `Dogs` folder.
+<steps>
+### Open Collection Menu
+Click the `...` on the `Doggy Daycare` collection.
+### Create Folder
+Select **New Folder**.
+### Name Folder
+Name it `Dogs`.
+### Organize Requests
+Drag your `Get All Dogs` request into the `Dogs` folder.
+</steps>
 
 This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Attendance`).
 
@@ -23,30 +47,51 @@ This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Att
 
 Environments allow you to define variables that change based on context (e.g., Local, Staging, Production).
 
-1.  Click on the **No Environment** dropdown in the top right.
-2.  Select **Configure**.
-3.  Click **Create Environment**.
-4.  **Name**: `Local`.
-5.  Click **Create**.
+<steps>
+### Open Environment Menu
+Click on the **No Environment** dropdown in the top right.
+### Configure Environments
+Select **Configure**.
+### Create New
+Click **Create Environment**.
+### Name Environment
+**Name**: `Local`.
+### Save
+Click **Create**.
+</steps>
 
 ## Adding Variables
 
-1.  Select the `Local` environment you just created.
-2.  Click **Add Variable**.
-3.  **Name**: `baseUrl`.
-4.  **Value**: `http://localhost:8080`.
-5.  **Secret**: Unchecked (Secrets are for keys you don't want committed to git).
-6.  Click **Save**.
+<steps>
+### Select Environment
+Select the `Local` environment you just created.
+### Add Variable
+Click **Add Variable**.
+### Set Name
+**Name**: `baseUrl`.
+### Set Value
+**Value**: `http://localhost:8080`.
+### Configure Secret
+**Secret**: Unchecked (Secrets are for keys you don't want committed to git).
+### Save Changes
+Click **Save**.
+</steps>
 
 ## Using Variables
 
 Now, let's update our request to use this variable.
 
-1.  Go back to your `Get All Dogs` request.
-2.  Change the URL from `http://localhost:8080/dogs` to `{{baseUrl}}/dogs`.
-    *   *Notice how the variable turns orange/green to indicate it is recognized.*
-3.  Ensure `Local` is selected in the Environment dropdown at the top right.
-4.  Run the request again.
+<steps>
+### Select Request
+Go back to your `Get All Dogs` request.
+### Update URL
+Change the URL from `http://localhost:8080/dogs` to `{{baseUrl}}/dogs`.
+*Notice how the variable turns orange/green to indicate it is recognized.*
+### Select Environment
+Ensure `Local` is selected in the Environment dropdown at the top right.
+### Run Request
+Run the request again.
+</steps>
 
 It should work exactly as before!
 
@@ -54,13 +99,22 @@ It should work exactly as before!
 
 Imagine we deployed our service to the cloud.
 
-1.  Create another environment named `Production`.
-2.  Add the same variable `baseUrl`, but set the value to `https://api.doggy-daycare.com` (this is a hypothetical URL).
-3.  Now, simply switching the dropdown from **Local** to **Production** updates ALL your requests instantly!
+<steps>
+### Create Production Environment
+Create another environment named `Production`.
+### Add Variables
+Add the same variable `baseUrl`, but set the value to `https://api.doggy-daycare.com` (this is a hypothetical URL).
+### Switch Environments
+Now, simply switching the dropdown from **Local** to **Production** updates ALL your requests instantly!
+</steps>
 
 ## Secret Variables
 
 If our API required an API Key, we wouldn't want to commit it to Git.
 
-1.  In the Environment configuration, checking **Secret** for a variable stores it in a separate local file (`.env` equivalent) instead of the main environment file.
-2.  This ensures you can share your collection without leaking your personal credentials.
+<steps>
+### Check Secret Box
+In the Environment configuration, checking **Secret** for a variable stores it in a separate local file (`.env` equivalent) instead of the main environment file.
+### Security Benefit
+This ensures you can share your collection without leaking your personal credentials.
+</steps>

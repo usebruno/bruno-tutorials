@@ -10,14 +10,14 @@ weight: 1
 
 Unlike other API clients that store your collections in a cloud database or a monolithic local database, Bruno stores your collections directly on your filesystem as yaml.
 
-TODO: Add screenshots of the UI.
+![Bruno UI](/images/bruno-ui.png)
 
 ## Key Features
 
 - **Offline-First:** No cloud sync by default. You own your data.
 - **Git-Friendly:** Collections are just folders and files. You can verify them into version control (Git) to collaborate with your team.
 - **No Cloud Account Required:** You don't need to create an account to use Bruno.
-- **Bru Markup Language:** A clean and readable declarative language to describe your API requests.
+- **OpenCollection YAML:** YAML files to describe your API requests.
 - **Scripting:** Support for Pre Request Scripts and Post Response Scripts using JavaScript.
 - **Open Source:** The core of Bruno is open source (MIT License).
 

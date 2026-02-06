@@ -13,4 +13,3 @@ Welcome to the first lesson of the Bruno tutorial! In this lesson, we will cover
 - Installing and configuring Bruno.
 - Making your first REST request.
 - Using Collections and Environments.
-- Collaborating using Git.

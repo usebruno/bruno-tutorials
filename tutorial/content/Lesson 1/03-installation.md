@@ -68,26 +68,8 @@ sudo apt update && sudo apt install bruno
 **Via AppImage or Deb/Rpm:**
 [Download](https://www.usebruno.com/downloads) the appropriate package from the website.
 
-## Initial Configuration
+## CLI Installation
 
-Once installed, launch Bruno.
-
-### 1. Main Interface
-You’ll be greeted by a clean interface.
-- **Sidebar**: Where your collections will live.
-- **Main Pane**: Where you edit requests and see responses.
-
-### 2. Preference Bar
-System preferences are available in the bottom left of the interface.
-- **Gear Icon**: Accesses Preferences via the menu.
-- **License**: Allows you to enter your license key if you have one.
-- **Themes**: Toggle between Light and Dark mode.
-- **Notifications**: See notifications.
-- **GitHub Repository**: Loads Bruno's GitHub repository.
-
-TODO: Include a screenshot of the UI with outlines of each component.
-
-### 3. CLI Installation (Optional for now)
 Bruno also has a CLI runner called `bru`.
 
 **Using NPM:**
@@ -100,4 +82,7 @@ Verify the installation:
 bru --version
 ```
 
-We will use the CLI in later lessons to showcase how Bruno can be used for automated testing.
+{{< callout type="info" >}}
+  **Note**: 
+  The CLI is optional for now, but it will be used in later lessons to showcase how Bruno can be used for automated testing.
+{{< /callout >}}
