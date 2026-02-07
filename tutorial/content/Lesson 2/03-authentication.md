@@ -10,33 +10,47 @@ Most public APIs require authentication to prevent unauthorized access.
 
 Most public APIs require authentication to prevent unauthorized access.
 
-> [!NOTE]
-> **Check-in/Check-out Requirement**: While most of the **Doggy Daycare** microservice is open, the **Attendance** endpoints (`/checkin`, `/checkout`) now require authentication to simulate a secure workflow.
+{{< callout type="info" >}}
+  **Check-in/Check-out Requirement**: While most of the **Doggy Daycare** microservice is open, the **Attendance** endpoints (`/checkin`, `/checkout`) now require authentication to simulate a secure workflow.
+{{< /callout >}}
 
 ## Inheriting Authentication
 
 In a real project, you don't want to copy-paste your token into every single request. Instead, you define it once at the **Collection** level.
 
-1.  Click the **Settings** (gear icon) next to the **Doggy Daycare** collection name in the sidebar.
-2.  Navigate to the **Auth** tab.
-3.  Select **Bearer Token** (a common standard).
-4.  Enter the valid token: `my-secret-token`.
-5.  Click **Save**.
+{{% steps %}}
+### Open Collection Settings
+Click the **Settings** (gear icon) next to the **Doggy Daycare** collection name in the sidebar.
+### Navigate to Auth Tab
+Navigate to the **Auth** tab.
+### Select Bearer Token
+Select **Bearer Token** (a common standard).
+### Enter Token
+Enter the valid token: `my-secret-token`.
+### Save
+Click **Save**.
+{{% /steps %}}
 
-Now, create a new folder in your **Doggy Daycare** collection called **Attendance**:
-1.  Right-click the **Attendance** folder and select **New Request**.
-    - **Name**: `Check-in`
-    - **Method**: `POST`
-    - **URL**: `{{baseUrl}}/dogs/id/checkin`.
+Now,{{% steps %}}
+### Create Request
+Right-click the **Attendance** folder and select **New Request**.
+- **Name**: `Check-in`
+- **Method**: `POST`
+- **URL**: `{{baseUrl}}/dogs/id/checkin`.
+{{% /steps %}}
 
 Once the request is open:
 
-1.  Click the **Auth** tab.
-2.  Notice it is set to **Inherit** by default.
-3.  This means it will use the token configured in the collection settings.
-
-TODO: Run request and verify it works.
-Fail case and Pass case.
+{{% steps %}}
+### Open Auth Tab
+Click the **Auth** tab.
+### Check Inheritance
+Notice it is set to **Inherit** by default.
+### Verify Configuration
+This means it will use the token configured in the collection settings.
+### Send Request
+Hit **Send**. You should receive a `200 OK` response.
+{{% /steps %}}
 
 ## Authentication Types
 

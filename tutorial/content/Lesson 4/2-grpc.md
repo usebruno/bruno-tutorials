@@ -7,29 +7,40 @@ gRPC is a high-performance framework that uses Protocol Buffers (protobuf) for s
 
 ## Creating a gRPC Request
 
-1. Click on **New Request**.
-2. Select **gRPC Request**.
-3. Name it `Create Post`.
+{{% steps %}}
+### New Request
+Click on **New Request**.
+### Select Type
+Select **gRPC Request**.
+### Set Name
+Name it `Create Post`.
+{{% /steps %}}
 
 ## Configuring the Request
 
-1. **URL**: `localhost:50051`.
+{{% steps %}}
+### Enter URL
+**URL**: `localhost:50051`.
    - *Note: gRPC often runs on a different port than the REST API.*
 
-2. Use reflection: 
+### Use Reflection
+Use reflection: 
    - Check the box next to **Use reflection**.
    - This allows Bruno to automatically discover available services and methods.
 
-Note: If reflection is not supported you can
-import a proto file
+   *Note: If reflection is not supported you can import a proto file*
 
-3. **Method Selection**:
+### Select Method
+**Method Selection**:
    - Service: `feed.FeedService`
    - Method: `CreatePost`
+{{% /steps %}}
 
 ## Making a Unary Call
 
-1. **Message Body**: Enter the JSON representation of the protobuf message:
+{{% steps %}}
+### Enter Body
+**Message Body**: Enter the JSON representation of the protobuf message:
    ```json
    {
      "dog_id": "1",
@@ -38,18 +49,27 @@ import a proto file
      "media_url": ""
    }
    ```
-2. Click **Invoke** (->).
-3. You should see the created Post object in the response.
+### Invoke
+Click **Invoke** (->).
+### Verify Response
+You should see the created Post object in the response.
+{{% /steps %}}
 
 ## Making a Server Streaming Call
 
-1. Create another gRPC Request named `Get Feed`.
-2. **URL**: `localhost:50051`.
-3. Use reflection
-4. **Method Selection**:
+{{% steps %}}
+### Create Request
+Create another gRPC Request named `Get Feed`.
+### Enter URL
+**URL**: `localhost:50051`.
+### Use Reflection
+Use reflection
+### Select Method
+**Method Selection**:
    - Service: `feed.FeedService`
    - Method: `GetFeed`
-5. **Message Body**:
+### Enter Body
+**Message Body**:
    ```json
    {
      "dog_id": "1",
@@ -57,5 +77,8 @@ import a proto file
      "offset": 0
    }
    ```
-6. Click **Invoke** (->).
-7. As this is a streaming response, you will see messages appear one by one in the response stream pane if there are multiple posts.
+### Invoke
+Click **Invoke** (->).
+### Verify Stream
+As this is a streaming response, you will see messages appear one by one in the response stream pane if there are multiple posts.
+{{% /steps %}}

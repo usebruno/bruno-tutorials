@@ -7,29 +7,44 @@ WebSockets allow for full-duplex communication channels over a single TCP connec
 
 ## Creating a WebSocket Request
 
-1. Click on the **New Request** button.
-2. Select **WebSocket Request** (often denoted by `WS` in the dropdown or separate tab).
-3. Set the Request Name to `Attendance Stream`.
+{{% steps %}}
+### New Request
+Click on the **New Request** button.
+### Select Type
+Select **WebSocket Request** (often denoted by `WS` in the dropdown or separate tab).
+### Set Name
+Set the Request Name to `Attendance Stream`.
+{{% /steps %}}
 
 ## Configuring the Connection
 
-1. **URL**: Enter the WebSocket URL:
+{{% steps %}}
+### Enter URL
+**URL**: Enter the WebSocket URL:
    ```
    ws://localhost:8080/ws/attendance
    ```
    *Note: Ensure your environment variable `base_url` is not used here unless it lacks the `http` protocol, or manually change `http` to `ws`.*
 
-2. **Connect**: Click the **Connect** button (often a "Play" icon).
+### Connect
+**Connect**: Click the **Connect** button (often a "Play" icon).
    - You should see a "Connected" status in the response pane.
+{{% /steps %}}
 
 ## Testing Events
 
 To see data flowing:
-1. Open a separate request tab.
-2. Run the `Check-In` request (created in previous lessons) for a dog.
+{{% steps %}}
+### Open Request
+Open a separate request tab.
+### Run Check-In
+Run the `Check-In` request (created in previous lessons) for a dog.
    - e.g., `POST /dogs/1/checkin`
-3. Switch back to the WebSocket request tab.
-4. You should see a JSON message appear in the **Messages** pane, looking like:
+### Check Stream
+Switch back to the WebSocket request tab.
+### Observe Message
+You should see a JSON message appear in the **Messages** pane, looking like:
+{{% /steps %}}
    ```json
    {
      "type": "CHECK_IN",

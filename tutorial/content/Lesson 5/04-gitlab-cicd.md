@@ -25,9 +25,13 @@ api_tests:
 
 ## Explanation
 
-1. **Image**: Uses the official `node:18` Docker image, which comes with npm pre-installed.
-2. **Script**:
+{{% steps %}}
+### Image
+**Image**: Uses the official `node:18` Docker image, which comes with npm pre-installed.
+### Script
+**Script**:
    - Installs the Bruno CLI.
    - Runs the collection using the `CI` environment.
+{{% /steps %}}
 
 Ensure your collection files are checked into the repository so GitLab Runner can access them.

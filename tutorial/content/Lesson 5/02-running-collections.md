@@ -22,14 +22,19 @@ bru run --env Local
 
 This will execute all requests in the collection in the order they appear (alphabetical by folder/file unless a sequence is defined in `bruno.json`).
 
-Note: That this may fail because the certain requests depend on variables that are set in other requests.
+{{< callout type="warning" >}}
+  **Note**: 
+  That this may fail because the certain requests depend on variables that are set in other requests.
+{{< /callout >}}
 
 ## Handling Variables (e.g. {{newDogId}})
 
 One of the most powerful features of the CLI is that it maintains the **runtime state** of your variables, just like the desktop app.
 
 For example, consider our Doggy Daycare workflow:
-1.  **Create Dog**: We send a POST request to create a dog. In the *Post Response* script, we capture the ID:
+{{% steps %}}
+### Create Dog
+**Create Dog**: We send a POST request to create a dog. In the *Post Response* script, we capture the ID:
     ```javascript
     bru.setVar("newDogId", res.body.id);
     ```
@@ -56,7 +61,8 @@ which results in:
 │ Duration (ms) │      46      │
 └───────────────┴──────────────┘
 
-2.  **Get Dog**: In a subsequent request, we use that variable to fetch any details or verify the creation:
+### Get Dog
+**Get Dog**: In a subsequent request, we use that variable to fetch any details or verify the creation:
     ```http
     GET /api/dogs/{{newDogId}}
     ```
@@ -64,9 +70,11 @@ which results in:
 Now let's run **Get Dog**
 ```bash
 #TODO: Not working, how can I get the newDogId variable?
+bru run Dogs/Get_Dog.yml --env Local
 ```
 
 When you run `bru run`, Bruno executes the "Create Dog" request first, sets the `newDogId` variable, and then correctly substitutes `{{newDogId}}` in the "Get Dog" request. You don't need to do anything special; the context is preserved automatically for the duration of the run.
+{{% /steps %}}
 
 ## Understanding the Output
 

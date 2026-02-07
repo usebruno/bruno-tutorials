@@ -40,7 +40,13 @@ jobs:
 
 ## Explanation
 
-1. **Checkout Code**: Checks out your repository so the CLI can access the collection files.
-2. **Setup Node.js**: Ensures Node.js (v18+) is installed.
-3. **Install CLI**: Installs the global `bru` package.
-4. **Run Tests**: Executes the collection. The `--env CI` flag assumes you have a `CI` environment configured in Bruno with necessary variables (like base URLs or tokens).
+{{% steps %}}
+### Checkout Code
+**Checkout Code**: Checks out your repository so the CLI can access the collection files.
+### Setup Node.js
+**Setup Node.js**: Ensures Node.js (v18+) is installed.
+### Install CLI
+**Install CLI**: Installs the global `bru` package.
+### Run Tests
+**Run Tests**: Executes the collection. The `--env CI` flag assumes you have a `CI` environment configured in Bruno with necessary variables (like base URLs or tokens).
+{{% /steps %}}

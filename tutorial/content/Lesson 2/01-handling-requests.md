@@ -12,15 +12,22 @@ POST requests are used to send data to a server to create a new resource.
 
 ### Creating a New Dog
 
-1.  Create a new Request in your **Doggy Daycare** collection under the **Dogs** folder:
-    - **Type**: `HTTP`
-    - **Name**: `Create Dog`
-    - **Method**: `POST`
-    - **URL**: `{{baseUrl}}/dogs`
+{{% steps %}}
+### Create POST Request
+Create a new Request in your **Doggy Daycare** collection under the **Dogs** folder:
+- **Type**: `HTTP`
+- **Name**: `Create Dog`
+- **Method**: `POST`
+- **URL**: `{{baseUrl}}/dogs`
 
-2.  Navigate to the **Body** tab.
-3.  Select **JSON** format.
-4.  Enter the following JSON payload:
+### Configure Body
+Navigate to the **Body** tab.
+
+### Select Format
+Select **JSON** format.
+
+### Add Payload
+Enter the following JSON payload:
 
 ```json
 {
@@ -32,7 +39,9 @@ POST requests are used to send data to a server to create a new resource.
 }
 ```
 
-5.  Hit **Send**. You should receive a `201 Created` response with the newly created dog object, including its generated `id`.
+### Send Request
+Hit **Send**. You should receive a `201 Created` response with the newly created dog object, including its generated `id`.
+{{% /steps %}}
 
 ## PATCH vs PUT Requests
 
@@ -43,13 +52,19 @@ Our Doggy Daycare API uses **PATCH** for updates.
 
 ### Updating a Dog
 
-1.  Create a new Request in your **Doggy Daycare** collection under the **Dogs** folder:
-    - **Type**: `HTTP`
-    - **Name**: `Update Dog`
-    - **Method**: `PATCH`
-    - **URL**: `{{baseUrl}}/dogs/YOUR_DOG_ID` (replace `YOUR_DOG_ID` with the ID from the POST response, or use a variable).
-2.  Navigate to the **Body** tab and select **JSON**.
-3.  Enter the fields you want to update:
+{{% steps %}}
+### Create PATCH Request
+Create a new Request in your **Doggy Daycare** collection under the **Dogs** folder:
+- **Type**: `HTTP`
+- **Name**: `Update Dog`
+- **Method**: `PATCH`
+- **URL**: `{{baseUrl}}/dogs/YOUR_DOG_ID` (replace `YOUR_DOG_ID` with the ID from the POST response, or use a variable).
+
+### Configure Body
+Navigate to the **Body** tab and select **JSON**.
+
+### Add Fields
+Enter the fields you want to update:
 
 ```json
 {
@@ -57,7 +72,9 @@ Our Doggy Daycare API uses **PATCH** for updates.
 }
 ```
 
-4.  Hit **Send**. You should receive a `200 OK` response with the updated dog profile.
+### Send Request
+Hit **Send**. You should receive a `200 OK` response with the updated dog profile.
+{{% /steps %}}
 
 ## DELETE Requests
 
@@ -65,14 +82,22 @@ DELETE requests are used to remove a resource.
 
 ### Deleting a Dog
 
-1.  Create a new Request:
-    - **Name**: `Delete Dog`
-    - **Method**: `DELETE`
-    - **URL**: `{{baseUrl}}/dogs/YOUR_DOG_ID`.
-2.  Hit **Send**. You should receive a `204 No Content` response.
-3.  Try to `GET` that dog again to verify it's gone (you should get a `404 Not Found`).
+{{% steps %}}
+### Create DELETE Request
+Create a new Request:
+- **Name**: `Delete Dog`
+- **Method**: `DELETE`
+- **URL**: `{{baseUrl}}/dogs/YOUR_DOG_ID`.
+
+### Send Request
+Hit **Send**. You should receive a `204 No Content` response.
+
+### Verify Deletion
+Try to `GET` that dog again to verify it's gone (you should get a `404 Not Found`).
+{{% /steps %}}
 
 ---
 
-> [!TIP]
-> **Chaining Requests**: You can validly copy the ID from the Create response and paste it into the Update/Delete URL. Later, we'll learn how to automate this with scripts!
+{{< callout type="info" >}}
+  **Chaining Requests**: You can validly copy the ID from the Create response and paste it into the Update/Delete URL. Later, we'll learn how to automate this with scripts!
+{{< /callout >}}

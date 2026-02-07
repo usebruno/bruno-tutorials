@@ -34,19 +34,24 @@ request:
 
 ### Breakdown
 
-1.  **Metadata**: Top-level keys define the request identity.
-    -   `name`: The display name in the sidebar.
-    -   `type`: Usually `http`.
-    -   `seq`: The sequence number for ordering.
+{{% steps %}}
+### Metadata
+**Metadata**: Top-level keys define the request identity.
+-   `name`: The display name in the sidebar.
+-   `type`: Usually `http`.
+-   `seq`: The sequence number for ordering.
 
-2.  **Request Block**: The `request` object contains the core configuration.
-    -   `method`: HTTP verb (POST, GET, etc.).
-    -   `url`: The endpoint URL.
-    -   `body`: Contains the `mode` (e.g., `json`) and the content itself.
-    -   `auth`: Authentication configuration.
+### Request Block
+**Request Block**: The `request` object contains the core configuration.
+-   `method`: HTTP verb (POST, GET, etc.).
+-   `url`: The endpoint URL.
+-   `body`: Contains the `mode` (e.g., `json`) and the content itself.
+-   `auth`: Authentication configuration.
 
-3.  **Body Content**:
-    -   The JSON payload is stored as a multi-line string (using the `|` operator). This keeps indentation intact and avoids complex escaping.
+### Body Content
+**Body Content**:
+-   The JSON payload is stored as a multi-line string (using the `|` operator). This keeps indentation intact and avoids complex escaping.
+{{% /steps %}}
 
 ## Why This Matters
 

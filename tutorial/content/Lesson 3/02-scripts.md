@@ -19,9 +19,15 @@ Use pre-request scripts to modify the request before it leaves Bruno. A common u
 
 ### Example: Generating a Random Dog Name
 
-1.  Open your **Create Dog** request.
-2.  Navigate to the **Script** tab -> **Pre Request**.
-3.  Add the following code:
+{{% steps %}}
+### Open Request
+Open your **Create Dog** request.
+
+### Navigate to Script
+Navigate to the **Script** tab -> **Pre Request**.
+
+### Add Code
+Add the following code:
 
 ```javascript
 const names = ["Rex", "Buddy", "Spot", "Rover", "Duke"];
@@ -31,7 +37,8 @@ const randomName = names[Math.floor(Math.random() * names.length)];
 bru.setVar("dogName", randomName);
 ```
 
-4.  Go to the **Body** tab and update your JSON:
+### Update Body
+Go to the **Body** tab and update your JSON:
 
 ```json
 {
@@ -41,7 +48,9 @@ bru.setVar("dogName", randomName);
 }
 ```
 
-5.  Hit **Send**. Each time you send the request, it will pick a random name!
+### Send Request
+Hit **Send**. Each time you send the request, it will pick a random name!
+{{% /steps %}}
 
 ## Post-response Scripts
 
@@ -49,8 +58,12 @@ Use post-response scripts to inspect the response or save data for future use.
 
 ### Example: Logging the ID
 
-1.  Navigate to the **Script** tab -> **Post Response**.
-2.  Add the following code:
+{{% steps %}}
+### Navigate to Post Response
+Navigate to the **Script** tab -> **Post Response**.
+
+### Add Code
+Add the following code:
 
 ```javascript
 // Access the response body
@@ -61,5 +74,9 @@ if (res.getStatus() === 201) {
 }
 ```
 
-3.  Open the **Developer Console* (by clicking the default `Dev Tools` button in bottom right usually, or `Cmd/Ctrl + Option + I` to open Developer Tools if inside the desktop app.
-4.  Hit **Send**. You should see the log message in the console.
+### Open Console
+Open the **Developer Console* (by clicking the default `Dev Tools` button in bottom right usually, or `Cmd/Ctrl + Option + I` to open Developer Tools if inside the desktop app.
+
+### Send Request
+Hit **Send**. You should receive a log message in the console.
+{{% /steps %}}

@@ -77,12 +77,20 @@ git commit -m "Initial commit for Doggy Daycare collection"
 ## Collaborating
 
 To collaborate with teammates:
-1.  Push this repository to GitHub/GitLab.
-2.  Your teammate clones the repo.
-3.  They open the folder in Bruno (`Open Collection`).
-4.  They make changes (e.g., add a new request).
-5.  They commit and push.
-6.  You pull the changes.
+{{% steps %}}
+### Push Repository
+Push this repository to GitHub/GitLab.
+### Clone Repository
+Your teammate clones the repo.
+### Open in Bruno
+They open the folder in Bruno (`Open Collection`).
+### Make Changes
+They make changes (e.g., add a new request).
+### Commit and Push
+They commit and push.
+### Pull Changes
+You pull the changes.
+{{% /steps %}}
 
 ## Ignoring Secrets with `.gitignore`
 
@@ -96,4 +104,12 @@ Create a `.gitignore` in your collection root:
 .env
 ```
 
-*Note: Bruno stores environment variables in `.yml` files inside `environments/`. The "Secret" variables are NOT written to these files, so it is safe to commit `environments/Local.yml` without leaking your API keys.* 
+{{< callout type="info" >}}
+  **Note**: 
+  Bruno stores environment variables in `.yml` files inside `environments/`. The "Secret" variables are NOT written to these files, so it is safe to commit `environments/Local.yml` without leaking your API keys.
+{{< /callout >}}
+
+## Git Changes via UI (TODO)
+
+Bruno also provides a UI for managing Git changes. You can see the Git status of your collection in the bottom right corner of the window.
+

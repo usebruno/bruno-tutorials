@@ -30,7 +30,7 @@ graph TD
 
 You can create folders inside your collection to group related requests.
 
-<steps>
+{{% steps %}}
 ### Open Collection Menu
 Click the `...` on the `Doggy Daycare` collection.
 ### Create Folder
@@ -39,7 +39,7 @@ Select **New Folder**.
 Name it `Dogs`.
 ### Organize Requests
 Drag your `Get All Dogs` request into the `Dogs` folder.
-</steps>
+{{% /steps %}}
 
 This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Attendance`).
 
@@ -47,7 +47,7 @@ This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Att
 
 Environments allow you to define variables that change based on context (e.g., Local, Staging, Production).
 
-<steps>
+{{% steps %}}
 ### Open Environment Menu
 Click on the **No Environment** dropdown in the top right.
 ### Configure Environments
@@ -58,11 +58,11 @@ Click **Create Environment**.
 **Name**: `Local`.
 ### Save
 Click **Create**.
-</steps>
+{{% /steps %}}
 
 ## Adding Variables
 
-<steps>
+{{% steps %}}
 ### Select Environment
 Select the `Local` environment you just created.
 ### Add Variable
@@ -75,13 +75,13 @@ Click **Add Variable**.
 **Secret**: Unchecked (Secrets are for keys you don't want committed to git).
 ### Save Changes
 Click **Save**.
-</steps>
+{{% /steps %}}
 
 ## Using Variables
 
 Now, let's update our request to use this variable.
 
-<steps>
+{{% steps %}}
 ### Select Request
 Go back to your `Get All Dogs` request.
 ### Update URL
@@ -91,7 +91,7 @@ Change the URL from `http://localhost:8080/dogs` to `{{baseUrl}}/dogs`.
 Ensure `Local` is selected in the Environment dropdown at the top right.
 ### Run Request
 Run the request again.
-</steps>
+{{% /steps %}}
 
 It should work exactly as before!
 
@@ -99,22 +99,22 @@ It should work exactly as before!
 
 Imagine we deployed our service to the cloud.
 
-<steps>
+{{% steps %}}
 ### Create Production Environment
 Create another environment named `Production`.
 ### Add Variables
 Add the same variable `baseUrl`, but set the value to `https://api.doggy-daycare.com` (this is a hypothetical URL).
 ### Switch Environments
 Now, simply switching the dropdown from **Local** to **Production** updates ALL your requests instantly!
-</steps>
+{{% /steps %}}
 
 ## Secret Variables
 
 If our API required an API Key, we wouldn't want to commit it to Git.
 
-<steps>
+{{% steps %}}
 ### Check Secret Box
 In the Environment configuration, checking **Secret** for a variable stores it in a separate local file (`.env` equivalent) instead of the main environment file.
 ### Security Benefit
 This ensures you can share your collection without leaking your personal credentials.
-</steps>
+{{% /steps %}}

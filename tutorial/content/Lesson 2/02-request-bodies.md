@@ -10,9 +10,14 @@ APIs accept data in various formats. The **Doggy Daycare** API primarily uses **
 
 JSON (JavaScript Object Notation) is lightweight and easy to read.
 
-1.  Go to the **Body** tab.
-2.  Select **JSON**.
-3.  Bruno provides syntax highlighting and validation.
+{{% steps %}}
+### Open Body Tab
+Go to the **Body** tab.
+### Select Format
+Select **JSON**.
+### Check Highlighting
+Bruno provides syntax highlighting and validation.
+{{% /steps %}}
 
 **Example Dog Payload:**
 ```json
@@ -31,7 +36,10 @@ While our current API expects JSON, here is how you would handle other formats i
 
 ### XML
 Used often by legacy enterprise APIs (SOAP).
-1. Select **XML** in the Body tab.
+{{% steps %}}
+### Select XML
+Select **XML** in the Body tab.
+{{% /steps %}}
 ```xml
 <dog>
   <name>Luna</name>
@@ -40,17 +48,26 @@ Used often by legacy enterprise APIs (SOAP).
 
 ### Multipart Form Data
 Used for file uploads (e.g., uploading a photo of the dog).
-1. Select **Multipart Form**.
-2. Add a field:
-   - **Name**: `photo`
-   - **Type**: `File` (select a file from your computer).
+{{% steps %}}
+### Select Multipart
+Select **Multipart Form**.
+### Add File Field
+Add a field:
+- **Name**: `photo`
+- **Type**: `File` (select a file from your computer).
+{{% /steps %}}
 
 ### Form URL Encoded
 Used for simple HTML form submissions.
-1. Select **Form URL Encoded**.
-2. Add key-value pairs (e.g., `name`: `Luna`, `breed`: `Husky`).
+{{% steps %}}
+### Select Form URL
+Select **Form URL Encoded**.
+### Add Data
+Add key-value pairs (e.g., `name`: `Luna`, `breed`: `Husky`).
+{{% /steps %}}
 
 ---
 
-> [!NOTE]
-> **Auto-Headers**: Bruno sets `Content-Type: application/json` automatically when you select JSON mode. Our API checks for this header, so make sure it's set correctly!
+{{< callout type="info" >}}
+  **Auto-Headers**: Bruno sets `Content-Type: application/json` automatically when you select JSON mode. Our API checks for this header, so make sure it's set correctly!
+{{< /callout >}}

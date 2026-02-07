@@ -10,16 +10,22 @@ Sending requests is only half the battle. To ensure your API is working correctl
 
 For simple checks, use the **Assert** tab. This allows you to verify values without writing JavaScript.
 
-1.  Open your **Get Dog** request.
-2.  Go to the **Assert** tab.
-3.  Add a new Assertion:
-    -   **Expr**: `res.status`
-    -   **Operator**: `eq` (equals)
-    -   **Value**: `200`
-4.  Add another one to verify the body structure:
-    -   **Expr**: `res.body.id`
-    -   **Operator**: `eq`
-    -   **Value**: `{{newDogId}}` (Yes, you can use variables here!)
+{{% steps %}}
+### Open Request
+Open your **Get Dog** request.
+### Navigate to Assert Tab
+Go to the **Assert** tab.
+### Add Status Assertion
+Add a new Assertion:
+-   **Expr**: `res.status`
+-   **Operator**: `eq` (equals)
+-   **Value**: `200`
+### Add Body Assertion
+Add another one to verify the body structure:
+-   **Expr**: `res.body.id`
+-   **Operator**: `eq`
+-   **Value**: `{{newDogId}}` (Yes, you can use variables here!)
+{{% /steps %}}
 
 Hit **Send**. You will sees a **Tests** tab appear in the response pane with green checks indicating success.
 
@@ -27,8 +33,12 @@ Hit **Send**. You will sees a **Tests** tab appear in the response pane with gre
 
 For complex logic, use the **Tests** tab. This allows you to write standard JavaScript assertions using `bru.expect` (similar to Chai assertions).
 
-1.  Go to the **Tests** tab.
-2.  Add the following code:
+{{% steps %}}
+### Navigate to Tests Tab
+Go to the **Tests** tab.
+### Add Code
+Add the following code:
+{{% /steps %}}
 
 ```javascript
 test("should return 200 OK", function() {
@@ -52,6 +62,11 @@ Hit **Send**. The results will be displayed in the **Tests** tab of the response
 ## Combining Everything
 
 By combining **Chaining** and **Testing**, you can create robust integration tests:
-1.  **Create Dog**: Script saves ID. Test asserts 201 Created.
-2.  **Get Dog**: Uses ID. Test asserts 200 OK and name matches.
-3.  **Delete Dog**: Uses ID. Test asserts 204 No Content.
+{{% steps %}}
+### Create Dog
+**Create Dog**: Script saves ID. Test asserts 201 Created.
+### Get Dog
+**Get Dog**: Uses ID. Test asserts 200 OK and name matches.
+### Delete Dog
+**Delete Dog**: Uses ID. Test asserts 204 No Content.
+{{% /steps %}}
