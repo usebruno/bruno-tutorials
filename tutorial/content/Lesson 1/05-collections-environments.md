@@ -14,7 +14,7 @@ graph TD
     E --> E1[Local.yml]
     E --> E2[Production.yml]
     C --> F[Dogs/]
-    F --> R1[Get all Dogs.yml]
+    F --> R1[Get All Dogs.yml]
     F --> R2[Create Dog.yml]
     C --> R3[Health Check.yml]
     end
@@ -31,6 +31,7 @@ graph TD
 You can create folders inside your collection to group related requests.
 
 {{% steps %}}
+
 ### Open Collection Menu
 Click the `...` on the `Doggy Daycare` collection.
 ### Create Folder
@@ -39,6 +40,7 @@ Select **New Folder**.
 Name it `Dogs`.
 ### Organize Requests
 Drag your `Get All Dogs` request into the `Dogs` folder.
+
 {{% /steps %}}
 
 This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Attendance`).
@@ -48,33 +50,37 @@ This keeps your collection clean as you add more endpoints (e.g., `Owners`, `Att
 Environments allow you to define variables that change based on context (e.g., Local, Staging, Production).
 
 {{% steps %}}
+
 ### Open Environment Menu
 Click on the **No Environment** dropdown in the top right.
 ### Configure Environments
-Select **Configure**.
+Select **Collection**.
 ### Create New
-Click **Create Environment**.
+Click **Create**.
 ### Name Environment
 **Name**: `Local`.
 ### Save
 Click **Create**.
+
 {{% /steps %}}
 
 ## Adding Variables
 
 {{% steps %}}
+
 ### Select Environment
-Select the `Local` environment you just created.
-### Add Variable
-Click **Add Variable**.
+Select the `Local` environment you just created under **Environments**.
+### Examine the Environment
+You should see an empty table with **Name** and **Value** columns.
 ### Set Name
-**Name**: `baseUrl`.
+**Name**: `baseURL`.
 ### Set Value
 **Value**: `http://localhost:8080`.
 ### Configure Secret
 **Secret**: Unchecked (Secrets are for keys you don't want committed to git).
 ### Save Changes
 Click **Save**.
+
 {{% /steps %}}
 
 ## Using Variables
@@ -82,30 +88,34 @@ Click **Save**.
 Now, let's update our request to use this variable.
 
 {{% steps %}}
+
 ### Select Request
 Go back to your `Get All Dogs` request.
 ### Update URL
-Change the URL from `http://localhost:8080/dogs` to `{{baseUrl}}/dogs`.
-*Notice how the variable turns orange/green to indicate it is recognized.*
+Change the URL from `http://localhost:8080/dogs` to `{{baseURL}}/dogs`.
+ *Notice how the variable turns green to indicate it is recognized.*
 ### Select Environment
 Ensure `Local` is selected in the Environment dropdown at the top right.
 ### Run Request
 Run the request again.
+
 {{% /steps %}}
 
 It should work exactly as before!
 
-## Simulating Production
+## Simulating Production (Optional)
 
 Imagine we deployed our service to the cloud.
 
 {{% steps %}}
+
 ### Create Production Environment
 Create another environment named `Production`.
 ### Add Variables
 Add the same variable `baseUrl`, but set the value to `https://api.doggy-daycare.com` (this is a hypothetical URL).
 ### Switch Environments
 Now, simply switching the dropdown from **Local** to **Production** updates ALL your requests instantly!
+
 {{% /steps %}}
 
 ## Secret Variables
@@ -113,8 +123,10 @@ Now, simply switching the dropdown from **Local** to **Production** updates ALL 
 If our API required an API Key, we wouldn't want to commit it to Git.
 
 {{% steps %}}
+
 ### Check Secret Box
 In the Environment configuration, checking **Secret** for a variable stores it in a separate local file (`.env` equivalent) instead of the main environment file.
 ### Security Benefit
 This ensures you can share your collection without leaking your personal credentials.
+
 {{% /steps %}}

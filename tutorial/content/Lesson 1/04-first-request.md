@@ -32,16 +32,29 @@ Once installed, launch Bruno, you'll be greeted by a clean interface.
 The interface is split into two main sections, the main interface and the preference bar.
 
 ### Main Interface
-- **Sidebar**: Where your collections will live.
+- **Collections Sidebar**: Where your collections will live.
 - **Main Pane**: Where you edit requests and see responses.
 
 ### Preference Bar
-System preferences are available in the bottom left of the interface.
+System preferences are available in the bottom of the interface.
 - **Gear Icon**: Accesses Preferences via the menu.
-- **License**: Allows you to enter your license key if you have one.
-- **Themes**: Toggle between Light and Dark mode.
-- **Notifications**: See notifications.
-- **GitHub Repository**: Loads Bruno's GitHub repository.
+- **Key Icon**: Allows you to enter your license key if you have one.
+- **Paint Palette Icon**: Toggle between Light and Dark mode.
+- **Bell Icon**: See notifications.
+- **GitHub Icon**: Loads Bruno's GitHub repository.
+- **Magnifying Glass Icon**: Search for requests.
+- **Cookie Icon**: Manage cookies.
+- **Wrench Icon**: Access Devtools.
+- **Version Number**: Shows the current version of Bruno.
+
+When in a collection, you will see a new set of icons in the main pane (on the top right), these include:
+- **File Icon**: Switch between Code and File view.
+- **Branch Icon**: Enable basic git view.
+- **Clock Icon**: View request history.
+- **Runner Icon**: Runner settings.
+- **Eye Icon**: View variables.
+- **Gears Icon**: Edit collection settings.
+- **Ship Icon**: Switch between Safe and Developer mode.
 
 ## Creating a Collection
 
@@ -97,16 +110,18 @@ Click the **Three Dots (...)** menu > **New Request**.
 Click **Create**.
 {{% /steps %}}
 
+You will now see the `Get All Dogs` request in the sidebar under the `Doggy Daycare` collection.
+
 ## Running the Request
 
 {{% steps %}}
 
 ### Verify New Tab
-You will now see a tab open for your new request.
+Select the newely created tab in the main pane to view your new request.
 ### Check Request Details
 Ensure the method is `GET` and the URL is `http://localhost:8080/dogs`.
 ### Execute Request
-Click the **arrow icon (Run)** on the top right (or press `Cmd + Enter` / `Ctrl + Enter`).
+Click the **arrow icon (Run)** on the top right.
 ### Observe Response
 Look at the **Response** pane on the right.
 
@@ -115,14 +130,24 @@ You should see a JSON response similar to:
 ```json
 [
   {
-    "id": "9f4a3c11-7212-4086-bed7-2ee3c52b19dc",
+    "id": "0f91c1b0-4439-403f-9c50-d6d3a1bc5a26",
+    "name": "FriendDog",
+    "breed": "Poodle",
+    "owner_id": "user2",
+    "birthdate": "2021-01-01",
+    "notes": "Friendly",
+    "created_at": "2026-02-07T17:48:00.69549235-06:00",
+    "updated_at": "2026-02-07T17:48:00.69549235-06:00"
+  },
+  {
+    "id": "8291d650-69b4-4946-8253-5583f59311f5",
     "name": "Bruno",
     "breed": "Golden Retriever",
     "owner_id": "user1",
     "birthdate": "2020-01-01",
     "notes": "Good boy",
-    "created_at": "2025-12-24T14:52:54.964130104-06:00",
-    "updated_at": "2025-12-24T14:52:54.964130104-06:00"
+    "created_at": "2026-02-07T17:48:00.059531049-06:00",
+    "updated_at": "2026-02-07T17:48:00.059531049-06:00"
   }
 ]
 ```
@@ -138,17 +163,24 @@ You should see a JSON response similar to:
 
 Bruno is split into two main panes, the request pane and the response pane. The request pane is further split into several tabs.
 
-![Request/Response UI](/images/TODO.png)
+![Request/Response UI](/images/bruno-request-response-ui.png)
 
 - **Request Tab**:
     - **Query**: Add generic query parameters here.
     - **Params**: Add URL parameters here.
     - **Headers**: Add headers like `Authorization` or `Content-Type`.
     - **Body**: For POST/PUT requests, add JSON/Form-Data here.
-    - **Variables**: Add variables here.
+    - **Vars**: Add variables here.
     - **Auth**: Add authentication here.
+    - **Script**: Add pre/post request scripts here.
+    - **Assert**: Add assertions here.
+    - **Test**: Add tests here.
+    - **Docs**: Add documentation here.
+    - **File**: See generated OpenCollection YAML file here.
+    - **Settings**: Edit request settings here (Tags, Encoding, Timeouts, etc.).
 - **Response Tab**:
-    - **Preview**: Pretty-printed JSON/HTML.
-    - **Raw**: The raw text response.
+    - **Preview**: Pretty-printed JSON/HTML/XML/etc.
     - **Headers**: Response headers sent by the server.
     - **Timeline**: A log of the request/response cycle (useful for debugging connection issues).
+    - **Tests**: View run tests here.
+    - **Actions (3 dots)**: Copy/Save/Download/Clear a response.
