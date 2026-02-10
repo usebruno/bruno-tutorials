@@ -32,6 +32,7 @@ This will execute all requests in the collection in the order they appear (alpha
 One of the most powerful features of the CLI is that it maintains the **runtime state** of your variables, just like the desktop app.
 
 For example, consider our Doggy Daycare workflow:
+
 {{% steps %}}
 ### Create Dog
 **Create Dog**: We send a POST request to create a dog. In the *Post Response* script, we capture the ID:
@@ -74,6 +75,7 @@ bru run Dogs/Get_Dog.yml --env Local
 ```
 
 When you run `bru run`, Bruno executes the "Create Dog" request first, sets the `newDogId` variable, and then correctly substitutes `{{newDogId}}` in the "Get Dog" request. You don't need to do anything special; the context is preserved automatically for the duration of the run.
+
 {{% /steps %}}
 
 ## Understanding the Output

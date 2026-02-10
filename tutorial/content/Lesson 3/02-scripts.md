@@ -20,6 +20,7 @@ Use pre-request scripts to modify the request before it leaves Bruno. A common u
 ### Example: Generating a Random Dog Name
 
 {{% steps %}}
+
 ### Open Request
 Open your **Create Dog** request.
 
@@ -50,6 +51,7 @@ Go to the **Body** tab and update your JSON:
 
 ### Send Request
 Hit **Send**. Each time you send the request, it will pick a random name!
+
 {{% /steps %}}
 
 ## Post-response Scripts
@@ -59,6 +61,7 @@ Use post-response scripts to inspect the response or save data for future use.
 ### Example: Logging the ID
 
 {{% steps %}}
+
 ### Navigate to Post Response
 Navigate to the **Script** tab -> **Post Response**.
 
@@ -75,8 +78,9 @@ if (res.getStatus() === 201) {
 ```
 
 ### Open Console
-Open the **Developer Console* (by clicking the default `Dev Tools` button in bottom right usually, or `Cmd/Ctrl + Option + I` to open Developer Tools if inside the desktop app.
+Open the **Developer Console** by clicking the default `Dev Tools` button in bottom right usually, or `Cmd/Ctrl + Option + I` to open Developer Tools if inside the desktop app.
 
 ### Send Request
 Hit **Send**. You should receive a log message in the console.
+
 {{% /steps %}}

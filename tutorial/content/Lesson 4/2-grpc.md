@@ -8,17 +8,20 @@ gRPC is a high-performance framework that uses Protocol Buffers (protobuf) for s
 ## Creating a gRPC Request
 
 {{% steps %}}
+
 ### New Request
 Click on **New Request**.
 ### Select Type
 Select **gRPC Request**.
 ### Set Name
 Name it `Create Post`.
+
 {{% /steps %}}
 
 ## Configuring the Request
 
 {{% steps %}}
+
 ### Enter URL
 **URL**: `localhost:50051`.
    - *Note: gRPC often runs on a different port than the REST API.*
@@ -34,11 +37,13 @@ Use reflection:
 **Method Selection**:
    - Service: `feed.FeedService`
    - Method: `CreatePost`
+
 {{% /steps %}}
 
 ## Making a Unary Call
 
 {{% steps %}}
+
 ### Enter Body
 **Message Body**: Enter the JSON representation of the protobuf message:
    ```json
@@ -53,11 +58,13 @@ Use reflection:
 Click **Invoke** (->).
 ### Verify Response
 You should see the created Post object in the response.
+
 {{% /steps %}}
 
 ## Making a Server Streaming Call
 
 {{% steps %}}
+
 ### Create Request
 Create another gRPC Request named `Get Feed`.
 ### Enter URL
@@ -81,4 +88,5 @@ Use reflection
 Click **Invoke** (->).
 ### Verify Stream
 As this is a streaming response, you will see messages appear one by one in the response stream pane if there are multiple posts.
+
 {{% /steps %}}

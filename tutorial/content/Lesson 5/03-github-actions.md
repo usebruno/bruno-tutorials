@@ -41,6 +41,7 @@ jobs:
 ## Explanation
 
 {{% steps %}}
+
 ### Checkout Code
 **Checkout Code**: Checks out your repository so the CLI can access the collection files.
 ### Setup Node.js
@@ -49,4 +50,5 @@ jobs:
 **Install CLI**: Installs the global `bru` package.
 ### Run Tests
 **Run Tests**: Executes the collection. The `--env CI` flag assumes you have a `CI` environment configured in Bruno with necessary variables (like base URLs or tokens).
+
 {{% /steps %}}

@@ -8,17 +8,20 @@ WebSockets allow for full-duplex communication channels over a single TCP connec
 ## Creating a WebSocket Request
 
 {{% steps %}}
+
 ### New Request
 Click on the **New Request** button.
 ### Select Type
 Select **WebSocket Request** (often denoted by `WS` in the dropdown or separate tab).
 ### Set Name
 Set the Request Name to `Attendance Stream`.
+
 {{% /steps %}}
 
 ## Configuring the Connection
 
 {{% steps %}}
+
 ### Enter URL
 **URL**: Enter the WebSocket URL:
    ```
@@ -29,12 +32,15 @@ Set the Request Name to `Attendance Stream`.
 ### Connect
 **Connect**: Click the **Connect** button (often a "Play" icon).
    - You should see a "Connected" status in the response pane.
+
 {{% /steps %}}
 
 ## Testing Events
 
 To see data flowing:
+
 {{% steps %}}
+
 ### Open Request
 Open a separate request tab.
 ### Run Check-In
@@ -44,7 +50,9 @@ Run the `Check-In` request (created in previous lessons) for a dog.
 Switch back to the WebSocket request tab.
 ### Observe Message
 You should see a JSON message appear in the **Messages** pane, looking like:
+
 {{% /steps %}}
+
    ```json
    {
      "type": "CHECK_IN",

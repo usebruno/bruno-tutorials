@@ -10,31 +10,42 @@ While Bruno originally introduced a custom DSL (`.bru`), it also supports the **
 
 ## The `.yml` File Structure
 
-A `.yml` file in Bruno follows the OpenCollection specification. It's designed to be clean, readable, and perfectly suited for Git version control.
+A `.yml` file in Bruno follows the OpenCollection specification. It's designed to be clean, readable, and perfectly suited for Git version control. We saw this structure in Lesson 2. In this lesson, we will go into detail on each field,
 
 Here is an example of what a `Create Dog.yml` file looks like:
 
 ```yaml
-type: http
-name: Create Dog
-seq: 1
-request:
+info:
+  name: Create Dog
+  type: http
+  seq: 2
+
+http:
   method: POST
-  url: "{{baseUrl}}/dogs"
+  url: "{{baseURL}}/dogs"
   body:
-    mode: json
-    json: |
+    type: json
+    data: |-
       {
-        "name": "Buster",
-        "breed": "Bulldog"
+        "name": "Sparky",
+        "breed": "Dalmatian",
+        "owner_id": "owner-2",
+        "birthdate": "2021-05-15",
+        "notes": "Very energetic"
       }
-  auth:
-    mode: inherit
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
 ```
 
 ### Breakdown
 
 {{% steps %}}
+
 ### Metadata
 **Metadata**: Top-level keys define the request identity.
 -   `name`: The display name in the sidebar.
@@ -51,6 +62,7 @@ request:
 ### Body Content
 **Body Content**:
 -   The JSON payload is stored as a multi-line string (using the `|` operator). This keeps indentation intact and avoids complex escaping.
+
 {{% /steps %}}
 
 ## Why This Matters

@@ -11,6 +11,7 @@ Sending requests is only half the battle. To ensure your API is working correctl
 For simple checks, use the **Assert** tab. This allows you to verify values without writing JavaScript.
 
 {{% steps %}}
+
 ### Open Request
 Open your **Get Dog** request.
 ### Navigate to Assert Tab
@@ -25,6 +26,7 @@ Add another one to verify the body structure:
 -   **Expr**: `res.body.id`
 -   **Operator**: `eq`
 -   **Value**: `{{newDogId}}` (Yes, you can use variables here!)
+
 {{% /steps %}}
 
 Hit **Send**. You will sees a **Tests** tab appear in the response pane with green checks indicating success.
@@ -34,10 +36,12 @@ Hit **Send**. You will sees a **Tests** tab appear in the response pane with gre
 For complex logic, use the **Tests** tab. This allows you to write standard JavaScript assertions using `bru.expect` (similar to Chai assertions).
 
 {{% steps %}}
+
 ### Navigate to Tests Tab
 Go to the **Tests** tab.
 ### Add Code
 Add the following code:
+
 {{% /steps %}}
 
 ```javascript
@@ -62,11 +66,14 @@ Hit **Send**. The results will be displayed in the **Tests** tab of the response
 ## Combining Everything
 
 By combining **Chaining** and **Testing**, you can create robust integration tests:
+
 {{% steps %}}
+
 ### Create Dog
 **Create Dog**: Script saves ID. Test asserts 201 Created.
 ### Get Dog
 **Get Dog**: Uses ID. Test asserts 200 OK and name matches.
 ### Delete Dog
 **Delete Dog**: Uses ID. Test asserts 204 No Content.
+
 {{% /steps %}}
