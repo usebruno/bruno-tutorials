@@ -11,26 +11,34 @@ One of Bruno's strongest features is that it saves collections as files directly
 Navigate to the folder where you created your `Doggy Daycare` collection using your file explorer or terminal.
 
 ```bash
-cd ~/Documents/Bruno/DoggyDaycare
+cd ~/Documents/Bruno-Collections/
 ls -R
 ```
 
 You will see a structure like this:
 ```text
-opencollection.yml
-Dogs/
-  Get All Dogs.yml
-  folder.yml
-environments/
-  Local.yml
+workspace.yml
+'Doggy Daycare'/
+  opencollection.yml
+  Dogs/
+    'Create Dog.yml'  'Delete Dog.yml'  'Get All Dogs.yml'  'Get Dog.yml'  'Update Dog.yml'   folder.yml
+  Attendance/
+    CheckIn.yml  folder.yml
+  environments/
+    Local.yml
 ```
 
-Open `Dogs/Get All Dogs.yml` in a text editor. You'll see something like:
+Open `Doggy Daycare/Dogs/Get All Dogs.yml` in a text editor. You'll see something like:
 
 ```text
+info:
+  name: Get All Dogs
+  type: http
+  seq: 1
+
 http:
   method: GET
-  url: "{{baseUrl}}/dogs"
+  url: "{{baseURL}}/dogs"
   auth: inherit
 
 settings:
@@ -40,7 +48,7 @@ settings:
   maxRedirects: 5
 ```
 
-Open `Dogs/folder.yml` in a text editor. You'll see something like:
+Open `Doggy Daycare/Dogs/folder.yml` in a text editor. You'll see something like:
 
 ```text
 info:
@@ -77,7 +85,9 @@ git commit -m "Initial commit for Doggy Daycare collection"
 ## Collaborating
 
 To collaborate with teammates:
+
 {{% steps %}}
+
 ### Push Repository
 Push this repository to GitHub/GitLab.
 ### Clone Repository
@@ -90,6 +100,7 @@ They make changes (e.g., add a new request).
 They commit and push.
 ### Pull Changes
 You pull the changes.
+
 {{% /steps %}}
 
 ## Ignoring Secrets with `.gitignore`
@@ -109,7 +120,7 @@ Create a `.gitignore` in your collection root:
   Bruno stores environment variables in `.yml` files inside `environments/`. The "Secret" variables are NOT written to these files, so it is safe to commit `environments/Local.yml` without leaking your API keys.
 {{< /callout >}}
 
-## Git Changes via UI (TODO)
+## Git Changes via UI
 
 Bruno also provides a UI for managing Git changes. You can see the Git status of your collection in the bottom right corner of the window.
 
