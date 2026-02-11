@@ -27,6 +27,8 @@ Open your **Create Dog** request.
 ### Navigate to Script
 Navigate to the **Script** tab -> **Pre Request**.
 
+![Pre Request Tab](/images/pre-request-tab.png)
+
 ### Add Code
 Add the following code:
 
@@ -50,7 +52,20 @@ Go to the **Body** tab and update your JSON:
 ```
 
 ### Send Request
-Hit **Send**. Each time you send the request, it will pick a random name!
+Hit **Send**. Each time you send the request, it will pick a random name! You'll get a response like this:
+
+```json
+{
+  "id": "bedd4644-cfc6-403d-9db1-cd796831aaa2",
+  "name": "Rex",
+  "breed": "Bulldog",
+  "owner_id": "owner-1",
+  "birthdate": "",
+  "notes": "",
+  "created_at": "2026-02-10T09:57:20.56635436-06:00",
+  "updated_at": "2026-02-10T09:57:20.56635436-06:00"
+}
+```
 
 {{% /steps %}}
 
@@ -65,6 +80,8 @@ Use post-response scripts to inspect the response or save data for future use.
 ### Navigate to Post Response
 Navigate to the **Script** tab -> **Post Response**.
 
+![Post Response Tab](/images/post-response-tab.png)
+
 ### Add Code
 Add the following code:
 
@@ -78,9 +95,13 @@ if (res.getStatus() === 201) {
 ```
 
 ### Open Console
-Open the **Developer Console** by clicking the default `Dev Tools` button in bottom right usually, or `Cmd/Ctrl + Option + I` to open Developer Tools if inside the desktop app.
+Open the **Developer Console** by clicking the default `Dev Tools` button in bottom right.
 
 ### Send Request
 Hit **Send**. You should receive a log message in the console.
+
+```
+Created dog with ID: bedd4644-cfc6-403d-9db1-cd796831aaa2
+```
 
 {{% /steps %}}

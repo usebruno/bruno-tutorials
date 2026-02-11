@@ -9,24 +9,21 @@ GraphQL allows clients to request exactly the data they need. Our **Social Servi
 
 {{% steps %}}
 
+
+### New Folder
+Create a new folder named `Social`.
 ### New Request
-Click on **New Request**.
-### Select Type
-Select **GraphQL Request**.
-### Set Name
-Name it `Social Graph`.
+Create a **New Request** in the `Social` folder.
+- **Name**: `Social Graph`
+- **Type**: `GraphQL`
+- **URL**: `http://localhost:8080/graphql`
+- **Method**: `POST`
+### Save Request
+Save the request by clicking the **Create** button.
 
-{{% /steps %}}
-
-## Configuring the Endpoint
-
-{{% steps %}}
-
-### Enter URL
-**URL**: `http://localhost:8080/graphql`
-### Select Method
-**Method**: Select `POST` from the method dropdown.
-   - *Note: While GraphQL can work over GET, POST is the standard for most operations to support large queries.*
+{{< callout type="info" >}}
+  **Note**: While GraphQL can work over GET, POST is the standard for most operations to support large queries.
+{{< /callout >}}
 
 {{% /steps %}}
 
@@ -38,9 +35,15 @@ Name it `Social Graph`.
 Bruno can introspect the schema.
 ### Load Schema
 Click the **Schema** tab and select Load from Introspection.
-_Note: You can also load from file.
+
+![](/images/load-schema.png)
+
+{{< callout type="info" >}}
+  **Note**: You can also load from file.
+{{< /callout >}}
+
 ### View Docs
-Once loaded, you can see Docs on the right side.
+Once loaded, you can press the **Docs** button on the to view the schema.
 
 {{% /steps %}}
 
@@ -59,6 +62,9 @@ In the Query pane, enter:
      }
    }
    ```
+
+![](/images/add-friend-query.png)
+
 ### Enter Variables
 In the **Variables** pane (bottom):
    ```json
@@ -67,8 +73,13 @@ In the **Variables** pane (bottom):
      "friend": "2"
    }
    ```
+
+![](/images/add-friend-variables.png)
+
 ### Execute
 Click **Execute** (Play button).
+
+![](/images/add-friend-response.png)
 
 {{% /steps %}}
 

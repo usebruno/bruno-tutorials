@@ -9,12 +9,19 @@ gRPC is a high-performance framework that uses Protocol Buffers (protobuf) for s
 
 {{% steps %}}
 
+### New Folder
+Create a new folder named `Feed`.
 ### New Request
-Click on **New Request**.
-### Select Type
-Select **gRPC Request**.
-### Set Name
-Name it `Create Post`.
+Create a **New Request** in the `Feed` folder.
+- **Name**: `Create Post`
+- **Type**: `gRPC`
+- **URL**: `localhost:50051`.
+### Save Request
+Save the request by clicking the **Create** button.
+
+{{< callout type="info" >}}
+  **Note**: gRPC often runs on a different port than the REST API.
+{{< /callout >}}
 
 {{% /steps %}}
 
@@ -22,21 +29,21 @@ Name it `Create Post`.
 
 {{% steps %}}
 
-### Enter URL
-**URL**: `localhost:50051`.
-   - *Note: gRPC often runs on a different port than the REST API.*
-
 ### Use Reflection
 Use reflection: 
    - Check the box next to **Use reflection**.
    - This allows Bruno to automatically discover available services and methods.
 
-   *Note: If reflection is not supported you can import a proto file*
+{{< callout type="info" >}}
+  **Note**: If reflection is not supported you can import a proto file
+{{< /callout >}}
 
 ### Select Method
 **Method Selection**:
    - Service: `feed.FeedService`
    - Method: `CreatePost`
+
+![gRPC Method Selection](/images/grpc-method-selection.png)
 
 {{% /steps %}}
 
@@ -45,7 +52,7 @@ Use reflection:
 {{% steps %}}
 
 ### Enter Body
-**Message Body**: Enter the JSON representation of the protobuf message:
+**Message Body**: Under the **Message** body tab, enter the JSON representation of the protobuf message:
    ```json
    {
      "dog_id": "1",
@@ -54,10 +61,15 @@ Use reflection:
      "media_url": ""
    }
    ```
+
+![gRPC Request Body](/images/grpc-request-body.png)
+
 ### Invoke
 Click **Invoke** (->).
 ### Verify Response
 You should see the created Post object in the response.
+
+![gRPC Response](/images/grpc-response.png)
 
 {{% /steps %}}
 
@@ -65,10 +77,14 @@ You should see the created Post object in the response.
 
 {{% steps %}}
 
-### Create Request
-Create another gRPC Request named `Get Feed`.
-### Enter URL
-**URL**: `localhost:50051`.
+### New Request
+Create a **New Request** in the `Feed` folder.
+- **Name**: `Get Feed`
+- **Type**: `gRPC`
+- **URL**: `localhost:50051`.
+### Save Request
+Save the request by clicking the **Create** button.
+
 ### Use Reflection
 Use reflection
 ### Select Method
@@ -88,5 +104,7 @@ Use reflection
 Click **Invoke** (->).
 ### Verify Stream
 As this is a streaming response, you will see messages appear one by one in the response stream pane if there are multiple posts.
+
+![gRPC Streaming Response](/images/grpc-streaming-response.png)
 
 {{% /steps %}}

@@ -53,11 +53,9 @@ if (res.getStatus() === 201) {
 
 {{% steps %}}
 
-### Create Request
-Create a new **Get Dog** (or edit Update/Delete) request:
-- **Name**: `Get Dog`
-- **URL**: `{{baseUrl}}/dogs/{{newDogId}}`
-- **Method**: `GET`
+### Update Request
+Update your **Get Dog** request:
+- **URL**: `{{baseURL}}/dogs/{{newDogId}}`
 
 {{% /steps %}}
 
@@ -71,6 +69,12 @@ Run **Get Dog**. Bruno will replace `{{newDogId}}` with the value captured from 
 
 {{% /steps %}}
 
+{{< callout type="info" >}}
+  **Note**: This can be done for other requests such as Update and Delete requests as well. For example, you can create a dog, then update it, then delete it, all in one go. You can also use the `bru.setCollectionVar` method to set variables at the collection level.
+{{< /callout >}}
+
 ## Viewing Variables
 
-You can see the current value of your variables by clicking the **Environment** menu (top right) or clicking the **Vars** button in the top right of the request pane to see runtime variables.
+You can see the current value of your variables by selecting the top-level **Collection** and clicking the **Vars** (Eye Icon) button in the top right of the request pane to see runtime variables.
+
+![Viewing Variables](/images/viewing-variables.png)

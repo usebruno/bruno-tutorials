@@ -31,6 +31,8 @@ Add another one to verify the body structure:
 
 Hit **Send**. You will sees a **Tests** tab appear in the response pane with green checks indicating success.
 
+![Viewing Tests](/images/viewing-tests.png)
+
 ## Advanced Tests (JavaScript)
 
 For complex logic, use the **Tests** tab. This allows you to write standard JavaScript assertions using `bru.expect` (similar to Chai assertions).
@@ -63,7 +65,9 @@ test("should have valid dog fields", function() {
 
 Hit **Send**. The results will be displayed in the **Tests** tab of the response.
 
-## Combining Everything
+![Viewing Tests](/images/viewing-tests-2.png)
+
+## Combining Everything (Example)
 
 By combining **Chaining** and **Testing**, you can create robust integration tests:
 
