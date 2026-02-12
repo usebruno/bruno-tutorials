@@ -65,14 +65,21 @@ In the Query pane, enter:
 
 ![](/images/add-friend-query.png)
 
+### Run Get All Dogs Query
+Run the Get All Dogs query created in a previous lesson to see the list of dogs.
+
+![](/images/get-all-dogs-query.png)
+
 ### Enter Variables
 In the **Variables** pane (bottom):
    ```json
    {
-     "dog": "1",
-     "friend": "2"
+     "dog": "DOG_ID_1",
+     "friend": "DOG_ID_2"
    }
    ```
+
+Replace DOG_ID_1 and DOG_ID_2 with the actual IDs of the dogs you want to add as friends.
 
 ![](/images/add-friend-variables.png)
 
@@ -88,7 +95,15 @@ Click **Execute** (Play button).
 {{% steps %}}
 
 ### Create Request
-Create a new request `List Friends`.
+Create a **New Request** in the `Social` folder.
+- **Name**: `List Friends`
+- **Type**: `GraphQL`
+- **URL**: `http://localhost:8080/graphql`
+- **Method**: `POST`
+
+### Save Request
+Save the request by clicking the **Create** button.
+
 ### Enter Query
 Query:
    ```graphql
@@ -100,10 +115,17 @@ Query:
 Variables:
    ```json
    {
-     "dog": "1"
+     "dog": "DOG_ID_1"
    }
    ```
+
+Replace DOG_ID_1 with the actual ID of the dog you want to list friends for, e.g. the ID of the dog you just added as a friend.
+
+![](/images/list-friends-variables.png)
+
 ### Execute
 Execute to see the list of friend IDs.
+
+![](/images/list-friends-response.png)
 
 {{% /steps %}}
