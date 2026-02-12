@@ -1,7 +1,7 @@
 ---
 title: "3.GitHub Actions Integration"
 weight: 3
-description: "How to integrate Bruno tests into GitHub Actions."
+type: docs
 ---
 
 Integrating Bruno into GitHub Actions allows you to run your API tests automatically on every push or pull request.
@@ -38,7 +38,9 @@ jobs:
           bru run path/to/collection --env CI
 ```
 
-## Explanation
+You can see a more complete example by looking at the `.github/workflows/bruno_tests.yml` file in this repository.
+
+## GitHub Action Flow
 
 {{% steps %}}
 

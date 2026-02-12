@@ -1,7 +1,7 @@
 ---
 title: "2.Running Collections"
 weight: 2
-description: "How to run Bruno collections from the command line."
+type: docs
 ---
 
 Once the CLI is installed, you can run your collections directly from the terminal. This is done using the `bru run` command.
@@ -34,6 +34,7 @@ One of the most powerful features of the CLI is that it maintains the **runtime 
 For example, consider our Doggy Daycare workflow:
 
 {{% steps %}}
+
 ### Create Dog
 **Create Dog**: We send a POST request to create a dog. In the *Post Response* script, we capture the ID:
     ```javascript
@@ -42,11 +43,12 @@ For example, consider our Doggy Daycare workflow:
 
 Let's do this by running the following:
 ```bash
-bru run Dogs/Create_Dog.yml --env Local
+bru run Dogs/Create Dog.yml --env Local
 ```
 
 which results in:
 
+```bash
 📊 Execution Summary
 ┌───────────────┬──────────────┐
 │ Metric        │    Result    │
@@ -61,8 +63,16 @@ which results in:
 ├───────────────┼──────────────┤
 │ Duration (ms) │      46      │
 └───────────────┴──────────────┘
+```
 
 ### Get Dog
+
+Questions:
+
+1. When running create dog, how do I get the actual response?
+2. How can I get the newDogId variable?
+3. Do sequences need to be set manually?
+
 **Get Dog**: In a subsequent request, we use that variable to fetch any details or verify the creation:
     ```http
     GET /api/dogs/{{newDogId}}
@@ -71,7 +81,7 @@ which results in:
 Now let's run **Get Dog**
 ```bash
 #TODO: Not working, how can I get the newDogId variable?
-bru run Dogs/Get_Dog.yml --env Local
+bru run Dogs/Get Dog.yml --env Local
 ```
 
 When you run `bru run`, Bruno executes the "Create Dog" request first, sets the `newDogId` variable, and then correctly substitutes `{{newDogId}}` in the "Get Dog" request. You don't need to do anything special; the context is preserved automatically for the duration of the run.

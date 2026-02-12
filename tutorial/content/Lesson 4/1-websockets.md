@@ -1,5 +1,6 @@
 ---
 title: "1. WebSockets"
+type: docs
 weight: 1
 ---
 

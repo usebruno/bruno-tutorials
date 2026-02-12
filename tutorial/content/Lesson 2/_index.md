@@ -1,7 +1,9 @@
 ---
 title: "Lesson 2: Advanced Requests & Collaboration"
-weight: 2
 type: docs
+weight: 2
+sidebar:
+  open: true
 ---
 
 Welcome to Lesson 2! Now that you're comfortable with the basics, we'll dive into more advanced topics. In this lesson, we will cover:

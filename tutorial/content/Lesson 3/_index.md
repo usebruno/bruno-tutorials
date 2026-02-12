@@ -2,6 +2,8 @@
 title: "Lesson 3: Scripting, Testing & Automation"
 type: docs
 weight: 3
+sidebar:
+  open: true
 ---
 
 You've mastered the basics of sending requests and managing environments. Now it's time to unlock the full potential of Bruno with automation.

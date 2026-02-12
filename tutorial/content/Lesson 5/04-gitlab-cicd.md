@@ -1,7 +1,7 @@
 ---
 title: "4.GitLab CI/CD Integration"
 weight: 4
-description: "How to integrate Bruno tests into GitLab CI/CD."
+type: docs
 ---
 
 If you use GitLab, you can configure your `.gitlab-ci.yml` file to run Bruno tests as part of your pipeline.

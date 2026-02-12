@@ -1,7 +1,7 @@
 ---
 title: "1. Installing the CLI"
+type: docs
 weight: 1
-description: "How to install the Bruno CLI."
 ---
 
 To automate your requests, you need the Bruno CLI tool. It allows you to run your collections from the command line, which is essential for CI/CD integration.

@@ -1,7 +1,9 @@
 ---
 title: "Lesson 5: Automation & CI/CD"
 weight: 5
-description: "Learn how to automate your API tests with the Bruno CLI and integrate them into your CI/CD pipelines."
+type: docs
+sidebar:
+  open: true
 ---
 
 In this lesson, you will take your API testing to the next level by automating your collections. You will learn how to:

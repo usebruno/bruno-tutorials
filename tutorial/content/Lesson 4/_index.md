@@ -1,6 +1,9 @@
 ---
 title: "Lesson 4: Advanced Protocols"
+type: docs
 weight: 4
+sidebar:
+  open: true
 ---
 
 In this lesson, we will explore how to use Bruno to interact with services that use protocols other than standard REST, specifically:

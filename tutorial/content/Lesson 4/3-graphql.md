@@ -1,5 +1,6 @@
 ---
 title: "3. GraphQL Queries"
+type: docs
 weight: 3
 ---
 
