@@ -8,10 +8,10 @@ Once the CLI is installed, you can run your collections directly from the termin
 
 ## Basic Usage
 
-Navigate to the directory containing your collection. For our **Doggy Daycare** project, this would be:
+Navigate to the directory containing your collection, for example:
 
 ```bash
-cd bruno-tutorial/DoggyDaycare
+cd Collections/DoggyDaycare
 ```
 
 To run the entire collection, with the Local Environment selected, simply execute:
@@ -20,7 +20,7 @@ To run the entire collection, with the Local Environment selected, simply execut
 bru run --env Local
 ```
 
-This will execute all requests in the collection in the order they appear (alphabetical by folder/file unless a sequence is defined in `bruno.json`).
+This will execute all requests in the collection in the order of their `seq` attribute which can be seen in the respective yml file.
 
 {{< callout type="warning" >}}
   **Note**: 
@@ -45,8 +45,8 @@ Let's do this by running the following:
 ```bash
 bru run Dogs/Create Dog.yml --env Local
 ```
-
-which results in:
+### Viewing the Results
+The results will be displayed in the terminal, for example:
 
 ```bash
 📊 Execution Summary
@@ -64,6 +64,8 @@ which results in:
 │ Duration (ms) │      46      │
 └───────────────┴──────────────┘
 ```
+
+{{% /steps %}}
 
 ## Understanding the Output
 
