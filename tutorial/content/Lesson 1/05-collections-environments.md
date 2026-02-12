@@ -9,19 +9,17 @@ As your API grows, hardcoding URLs like `http://localhost:8080` becomes unmanage
 ```mermaid
 graph TD
     subgraph "Doggy Daycare Collection"
-    C[Collection Root] --> J[bruno.json]
+    C[Collection Root]
     C --> E[environments/]
     E --> E1[Local.yml]
     E --> E2[Production.yml]
     C --> F[Dogs/]
     F --> R1[Get All Dogs.yml]
     F --> R2[Create Dog.yml]
-    C --> R3[Health Check.yml]
     end
 ```
 
 *   **Collection Root**: The top-level folder representing your API collection.
-*   **bruno.json**: The configuration file containing collection settings.
 *   **environments/**: Directory storing environment-specific variables (e.g. `Local.yml`).
 *   **Folders** (e.g., `Dogs/`): Directories for organizing related requests.
 *   **.yml files**: Your actual requests and environments, stored in the OpenCollection YAML format.
