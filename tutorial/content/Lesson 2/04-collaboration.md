@@ -4,7 +4,11 @@ type: docs
 weight: 4
 ---
 
-One of Bruno's strongest features is that it saves collections as files directly on your filesystem. This means we can use Git related workflows without any proprietary sync mechanisms.
+{{< callout type="info" >}}
+  **What You'll Learn**: How Bruno's filesystem-based storage enables seamless Git workflows, including version control, code reviews, branching, and team collaboration.
+{{< /callout >}}
+
+One of Bruno's strongest features is that it saves collections as files directly on your filesystem. This means we can use Git-based workflows without any proprietary sync mechanisms — a fundamental advantage over cloud-based API tools.
 
 ## The `OpenCollection (YAML)` File Format
 
@@ -28,9 +32,14 @@ workspace.yml
     Local.yml
 ```
 
+Every request, folder, and environment is a separate file. This means:
+- **Each change is trackable**: Adding a request = adding a file. Modifying a request = modifying a file.
+- **Diffs are meaningful**: Because YAML is text-based, `git diff` shows you exactly what changed in a request.
+- **Merge conflicts are manageable**: Unlike binary database files, YAML files can be merged using standard Git tools.
+
 Open `Doggy Daycare/Dogs/Get All Dogs.yml` in a text editor. You'll see something like:
 
-```text
+```yaml
 info:
   name: Get All Dogs
   type: http
@@ -50,7 +59,7 @@ settings:
 
 Open `Doggy Daycare/Dogs/folder.yml` in a text editor. You'll see something like:
 
-```text
+```yaml
 info:
   name: Dogs
   type: folder
@@ -62,7 +71,7 @@ request:
 
 Open `environments/Local.yml` in a text editor. You'll see something like:
 
-```text
+```yaml
 info:
   name: Local
   type: environment
@@ -93,15 +102,27 @@ Push this repository to GitHub/GitLab.
 ### Clone Repository
 Your teammate clones the repo.
 ### Open in Bruno
-They open the folder in Bruno (`Open Collection`).
+They open the folder in Bruno (`Open Collection`). Bruno automatically discovers the collection structure from the files on disk.
 ### Make Changes
-They make changes (e.g., add a new request).
+They make changes (e.g., add a new request, update an environment variable).
 ### Commit and Push
-They commit and push.
+They commit and push. Because each request is a separate YAML file, the diff clearly shows what changed.
 ### Pull Changes
-You pull the changes.
+You pull the changes. Bruno automatically reflects the updated files — no restart or re-import needed.
 
 {{% /steps %}}
+
+### Branching Workflow
+
+For teams, we recommend a branching workflow:
+
+1. **Create a feature branch**: `git checkout -b add-attendance-tests`
+2. **Add your requests** in Bruno — new files appear on disk automatically
+3. **Commit and push** the branch
+4. **Open a Pull Request** — reviewers can see exactly which requests were added or modified in the diff
+5. **Merge** — the new requests are available to everyone after pulling
+
+This is the same workflow developers use for code, applied to API collections. No proprietary sync, no conflicts about who has the latest version.
 
 ## Ignoring Secrets with `.gitignore`
 
@@ -117,10 +138,21 @@ Create a `.gitignore` in your collection root:
 
 {{< callout type="info" >}}
   **Note**: 
-  Bruno stores environment variables in `.yml` files inside `environments/`. The "Secret" variables are NOT written to these files, so it is safe to commit `environments/Local.yml` without leaking your API keys.
+  Bruno stores environment variables in `.yml` files inside `environments/`. The "Secret" variables are NOT written to these files, so it is safe to commit `environments/Local.yml` without leaking your API keys. Secret values are stored separately on each team member's machine.
 {{< /callout >}}
 
 ## Git Changes via UI
 
-Bruno also provides a UI for managing Git changes. You can see the Git status of your collection in the bottom right corner of the window.
+Bruno also provides a built-in UI for managing Git changes. You can see the Git status of your collection by clicking the **Branch Icon** in the top right of the collection view. This shows:
 
+- Modified files
+- Untracked (new) files
+- The current branch name
+
+While the built-in Git view is convenient for quick checks, we recommend using your preferred Git client (terminal, VS Code, GitKraken, etc.) for more complex operations like rebasing or resolving merge conflicts.
+
+---
+
+## What's Next?
+
+In **[Lesson 3: Scripting & Automation]({{< ref "/Lesson 3" >}})**, you'll learn how to supercharge your workflow with JavaScript scripting. We'll cover pre-request scripts for generating dynamic data, post-response scripts for capturing values, request chaining to automate multi-step workflows, and writing automated tests.

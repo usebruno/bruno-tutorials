@@ -4,11 +4,24 @@ type: docs
 weight: 2
 ---
 
-Before we start using Bruno, we need an API to test against. We will be using the **Doggy Daycare** microservice, which is designed specifically for this tutorial.
+{{< callout type="info" >}}
+  **What You'll Learn**: How to set up and run the Doggy Daycare backend microservice that serves as the practice API throughout this tutorial.
+{{< /callout >}}
+
+Before we start using Bruno, we need an API to test against. We will be using the **Doggy Daycare** microservice, which is designed specifically for this tutorial. It provides a realistic set of endpoints covering REST, GraphQL, gRPC, and WebSockets — giving us plenty to explore as we progress through the lessons.
 
 ## About Doggy Daycare
 
 Doggy Daycare is a comprehensive microservice designed to demonstrate various API patterns including REST, GraphQL, and gRPC. It manages dog profiles, tracks their daily attendance, handles social connections, and streams activity feeds.
+
+### API Domains
+
+The microservice is organized into four logical domains:
+
+- **Dogs (REST)**: Standard CRUD operations for managing dog profiles — create, read, update, and delete.
+- **Attendance (REST + WebSocket)**: Check dogs in and out of the daycare, view stay history, and stream real-time attendance events via WebSocket.
+- **Social (GraphQL)**: Manage friendships between dogs using GraphQL queries and mutations.
+- **Feed (gRPC)**: Create activity posts and stream the activity feed using gRPC.
 
 ### API Routes
 
@@ -34,7 +47,7 @@ Here is the complete list of available endpoints:
 
 {{< callout type="info" >}}
   **Note**: 
-  The "Protected" Attendance routes require an Authorization header with the value `Bearer my-secret-token`.
+  The "Protected" Attendance routes require an Authorization header with the value `Bearer my-secret-token`. We'll set this up in Lesson 2 when we cover authentication.
 {{< /callout >}}
 
 ## Prerequisites
@@ -42,16 +55,20 @@ Here is the complete list of available endpoints:
 - **Go 1.25+**: You need to have Go installed to run the backend. Verify with `go version`.
 - **Git**: To clone the repository.
 
+{{< callout type="sparkles" >}}
+  **Tip**: If you don't have Go installed, visit [go.dev/dl](https://go.dev/dl/) for installation instructions for your platform.
+{{< /callout >}}
+
 ## Project Structure
 
 The project contains several components:
 
 - `main.go`: The entry point for the REST API and WebSockets.
-- `internal/platform/`: Contains the server and db logic microservice.
-- `tutorial/`: This tutorial.
-- `scripts/`: The scripts for the microservice.
-- `.github/`: The GitHub Actions for the microservice.
-- `tests/collection`: The collection for the microservice which is run in a GitHub Actions pipeline.
+- `internal/platform/`: Contains the server and database logic for the microservice.
+- `tutorial/`: This tutorial site you're reading right now.
+- `scripts/`: Helper scripts for building and verifying the microservice.
+- `.github/`: GitHub Actions workflows for automated testing.
+- `tests/collection`: The Bruno collection used in the CI/CD pipeline (covered in Lesson 5).
 
 ## Running and Verifying the Backend
 
@@ -98,7 +115,7 @@ Starting gRPC server on :50051
 
 {{< callout type="info" >}}
   **Note**: 
-  On the initial run, the server will create a new database file named `doggy-daycare.db` in the project root directory.
+  On the initial run, the server will create a new database file named `doggy-daycare.db` in the project root directory. This is an SQLite database that persists your data between restarts.
 {{< /callout >}}
 
 To verify that it's running, open a separate terminal and run:
@@ -115,7 +132,7 @@ OK
 
 ### Verify the Functionality
 
-Kill the server process and run the following to verify that the server is running correctly:
+Kill the server process and run the following to verify that all components are working correctly:
 
 ```bash
 ./scripts/verify.sh
@@ -217,3 +234,5 @@ Done.
 {{< /callout >}}
 
 {{% /steps %}}
+
+You now have a fully functioning backend API ready for testing with Bruno. In the next section, we'll install Bruno itself.

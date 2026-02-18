@@ -4,6 +4,18 @@ type: docs
 weight: 3
 ---
 
+{{< callout type="info" >}}
+  **What You'll Learn**: How to install the Bruno desktop application and CLI on your operating system, and verify that everything is working.
+{{< /callout >}}
+
+## System Requirements
+
+Before installing, ensure your system meets these minimum requirements:
+
+- **Operating System**: macOS 10.15+, Windows 10+, or a modern Linux distribution
+- **Disk Space**: ~200 MB for the desktop application
+- **Node.js** (optional, for CLI): Version 18 or higher
+
 ## Installation
 
 Bruno is available for macOS, Windows, and Linux. Detailed download links can be found on the [official downloads page](https://www.usebruno.com/downloads).
@@ -68,9 +80,19 @@ sudo apt update && sudo apt install bruno
 **Via AppImage or Deb/Rpm:**
 [Download](https://www.usebruno.com/downloads) the appropriate package from the website.
 
-## CLI Installation
+## First Launch
 
-Bruno also has a CLI runner called `bru`.
+After installation, launch Bruno from your applications menu or dock. You should see a clean, minimal interface with:
+
+- A **sidebar** on the left for managing collections
+- A **main pane** where you'll build and view requests
+- A **preference bar** along the bottom with settings, theme toggle, and version info
+
+Don't worry about the details of the interface yet — we'll explore it thoroughly in the next section when we make our first request.
+
+## CLI Installation (Optional)
+
+Bruno also has a CLI runner called `bru` that allows you to run collections from the terminal. This is powerful for CI/CD pipelines and automated testing, which we'll cover in detail in **Lesson 5**.
 
 **Using NPM:**
 ```bash
@@ -84,5 +106,14 @@ bru --version
 
 {{< callout type="info" >}}
   **Note**: 
-  The CLI is optional for now, but it will be used in later lessons to showcase how Bruno can be used for automated testing.
+  The CLI is optional for now. If you don't have Node.js installed, you can skip this step and come back to it in Lesson 5 when we cover CI/CD integration.
 {{< /callout >}}
+
+## Troubleshooting
+
+| Issue | Solution |
+|:------|:---------|
+| Bruno won't launch | Try running as administrator / with `sudo` |
+| `bru: command not found` | Ensure Node.js `bin` directory is in your `PATH` |
+| Permission denied (Linux) | Make the AppImage executable: `chmod +x Bruno-*.AppImage` |
+| Homebrew install fails | Run `brew update` first, then retry |
